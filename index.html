@@ -295,13 +295,6 @@
     animation: grain 1s steps(6) infinite; }
   @keyframes grain { 0% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-3%); } 60% { transform: translate(-2%,-1%); } 80% { transform: translate(3%,3%); } 100% { transform: translate(0,0); } }
 
-  /* Cursor ring (desktop) */
-  .cur { position: fixed; left: 0; top: 0; z-index: 250; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1.5px solid var(--violet); pointer-events: none; display: grid; place-items: center; font: 700 10px "IBM Plex Mono", monospace; letter-spacing: .08em; color: #0b0613; transition: width .3s var(--ease), height .3s var(--ease), margin .3s var(--ease), background .3s, border-color .3s, opacity .3s; opacity: 0; }
-  .cur.on.view { opacity: 1; }
-  .cur.link { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: rgba(164,107,255,.15); }
-  .cur.view { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--violet); border-color: var(--violet); }
-  .cur span { opacity: 0; transition: opacity .2s; }
-  .cur.view span { opacity: 1; }
 
   /* Hero extras */
   .hero::after { content: ""; position: absolute; width: 520px; height: 520px; left: -160px; bottom: -220px; background: radial-gradient(circle, rgba(164,107,255,.22), transparent 65%); filter: blur(30px); animation: drift 14s ease-in-out infinite alternate; pointer-events: none; }
@@ -369,7 +362,6 @@
     .strip { cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='20'%20y2='24.5'%20stroke='%230b0613'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='20'%20y2='24.5'%20stroke='%23a46bff'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='24.5'%20y2='20'%20stroke='%230b0613'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='24.5'%20y2='20'%20stroke='%23a46bff'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%0A%3Cpath%20d='M1.8%208.2%20L18.2%2013.6%20L14.8%2018.4%20Z'%20fill='%23eeeef3'%20stroke='%230b0613'%20stroke-width='1.1'%20stroke-linejoin='round'/%3E%0A%3Cpath%20d='M8.2%201.8%20L13.6%2018.2%20L18.4%2014.8%20Z'%20fill='%23eeeef3'%20stroke='%230b0613'%20stroke-width='1.1'%20stroke-linejoin='round'/%3E%3Ccircle%20cx='21.2'%20cy='27'%20r='3'%20fill='none'%20stroke='%230b0613'%20stroke-width='3.6'/%3E%3Ccircle%20cx='21.2'%20cy='27'%20r='3'%20fill='none'%20stroke='%23a46bff'%20stroke-width='1.8'/%3E%3Ccircle%20cx='27'%20cy='21.2'%20r='3'%20fill='none'%20stroke='%230b0613'%20stroke-width='3.6'/%3E%3Ccircle%20cx='27'%20cy='21.2'%20r='3'%20fill='none'%20stroke='%23a46bff'%20stroke-width='1.8'/%3E%3Ccircle%20cx='16.5'%20cy='16.5'%20r='1.9'%20fill='%23a46bff'%20stroke='%230b0613'%20stroke-width='1.2'/%3E%3C/svg%3E") 3 3, grab !important; }
     .strip.drag, a:active, button:active { cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='18.8'%20y2='24.8'%20stroke='%230b0613'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='18.8'%20y2='24.8'%20stroke='%23a46bff'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='24.8'%20y2='18.8'%20stroke='%230b0613'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='24.8'%20y2='18.8'%20stroke='%23a46bff'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%0A%3Cpath%20d='M2%202%20L19%2014%20L14%2019%20Z'%20fill='%23eeeef3'%20stroke='%230b0613'%20stroke-width='1.1'%20stroke-linejoin='round'/%3E%3Ccircle%20cx='19.6'%20cy='27.4'%20r='3'%20fill='none'%20stroke='%230b0613'%20stroke-width='3.6'/%3E%3Ccircle%20cx='19.6'%20cy='27.4'%20r='3'%20fill='none'%20stroke='%23a46bff'%20stroke-width='1.8'/%3E%3Ccircle%20cx='27.4'%20cy='19.6'%20r='3'%20fill='none'%20stroke='%230b0613'%20stroke-width='3.6'/%3E%3Ccircle%20cx='27.4'%20cy='19.6'%20r='3'%20fill='none'%20stroke='%23a46bff'%20stroke-width='1.8'/%3E%3Ccircle%20cx='16.5'%20cy='16.5'%20r='1.9'%20fill='%23a46bff'%20stroke='%230b0613'%20stroke-width='1.2'/%3E%3C/svg%3E") 3 3, grabbing !important; }
   }
-  @media (pointer: coarse) { .cur { display: none; } }
 
   @media (max-width: 1000px) {
     nav.main a:not(.btn) { display: none; }
@@ -414,7 +406,7 @@
     .rv-up, .in-1, .in-2, .in-3 { opacity: 1; transform: none; }
     .hero h1 .row > span { transform: none; }
     .receipt { clip-path: none; }
-    .loader, .cur { display: none; }
+    .loader { display: none; }
     body::after { animation: none; }
     h2.split .w > span { transform: none; }
     .studio-photos .ph, .map.rv-up { clip-path: none; }
@@ -429,7 +421,6 @@
   <div class="ld-word">OPTIONS</div>
   <div class="ld-sub mono">AMEEN · READING</div>
 </div>
-<div class="cur" id="cur" aria-hidden="true"><span>VIEW</span></div>
 
 <div class="progress" aria-hidden="true"><div class="pole" id="poleFill"></div></div>
 
@@ -945,20 +936,9 @@
   document.querySelectorAll(".snip").forEach(s => io.observe(s));
   document.querySelectorAll("#hours li").forEach((li, i) => li.style.setProperty("--i", i));
 
-  /* ---------- Desktop-only: cursor, tilt, magnet, parallax ---------- */
+  /* ---------- Desktop-only: tilt, magnet, parallax ---------- */
   const fine = matchMedia("(pointer: fine)").matches;
   if (fine && !reduce) {
-    const cur = $("#cur");
-    let mx = -100, my = -100, cx = -100, cy = -100;
-    addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; cur.classList.add("on"); }, { passive: true });
-    document.addEventListener("pointerleave", () => cur.classList.remove("on"));
-    (function loop() { cx += (mx - cx) * .2; cy += (my - cy) * .2; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); })();
-    document.addEventListener("pointerover", e => {
-      const t = e.target;
-      cur.classList.toggle("view", !!t.closest(".reel"));
-      cur.classList.toggle("link", !t.closest(".reel") && !!t.closest("a, button, input"));
-    });
-
     // 3D tilt on the hero reels
     const hero = $(".hero"), stack = $("#stack");
     hero.addEventListener("pointermove", e => {
