@@ -5,539 +5,559 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Preview for client approval: remove this line once Ameen signs off so Google can list the site -->
 <meta name="robots" content="noindex, nofollow">
-<title>Ameen | Barber in Reading · Options Studios</title>
-<meta name="description" content="Ameen, a barber at Options Studios, 6-8 Wokingham Road, Reading RG6 1JG. Fades, tapers, scissor cuts and beard work. Rated 5.0 from 245 reviews. Book online.">
+<title>Ameen · Reading Barber · Options Studios</title>
+<meta name="description" content="Ameen, barber at Options Studios, 6-8 Wokingham Road, Reading. Burst fades, tapers, mullets and curly hair. 5.0 from 245 reviews.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --green: #1e3a2f;
-    --green-2: #162c23;
-    --green-3: #2a4d3f;
-    --tan: #b8975a;
-    --tan-2: #cfb07a;
-    --cream: #f4efe5;
-    --cream-2: #e9e1d2;
-    --ink: #141210;
-    --ink-2: #3b3630;
-    --muted: #6f675c;
-    --max: 1200px;
-    --ease: cubic-bezier(.2,.7,.2,1);
+    --bg: #0d0d0f;
+    --panel: #161619;
+    --line: #2a2a30;
+    --text: #edece8;
+    --muted: #9b9993;
+    --violet: #a46bff;
+    --violet-2: #c9a6ff;
+    --glow: rgba(164,107,255,.42);
+    --concrete: #d6d4cf;
+    --concrete-2: #c4c2bc;
+    --paper: #f6f3ec;
+    --ink: #121214;
+    --brick: #8a4b3a;
+    --ease: cubic-bezier(.2,.75,.2,1);
+    --max: 1240px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: Cabin, system-ui, sans-serif;
-    font-size: 17px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+  body { background: var(--bg); color: var(--text); font-family: Archivo, system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-  .display { font-family: "Bowlby One SC", Impact, sans-serif; font-weight: 400; line-height: 1.02; letter-spacing: .02em; }
-  .label { font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
-  .tan { color: var(--tan); }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+  .wide { font-stretch: 125%; font-weight: 850; text-transform: uppercase; line-height: .92; letter-spacing: -.01em; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  .kicker { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--violet-2); letter-spacing: .04em; }
 
-  /* Buttons */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 15px 30px; border-radius: 4px;
-    font-weight: 700; font-size: 14px; letter-spacing: .16em; text-transform: uppercase;
-    transition: transform .25s var(--ease), background .25s, color .25s, box-shadow .25s;
-    position: relative; overflow: hidden; isolation: isolate;
-  }
-  .btn::after {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background: rgba(255,255,255,.18); transform: translateX(-101%);
-    transition: transform .45s var(--ease);
-  }
-  .btn:hover::after { transform: translateX(0); }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.25); }
-  .btn-green { background: var(--green); color: var(--cream); }
-  .btn-tan { background: var(--tan); color: var(--ink); }
-  .btn-line { border: 1.5px solid currentColor; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; transition: transform .25s var(--ease), box-shadow .25s, background .25s, color .25s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-violet { background: var(--violet); color: #0b0613; box-shadow: 0 0 0 0 var(--glow); }
+  .btn-violet:hover { box-shadow: 0 10px 40px var(--glow); }
+  .btn-ghost { border: 1.5px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--text); }
+  .btn .arrow { transition: transform .25s var(--ease); }
+  .btn:hover .arrow { transform: translateX(4px); }
 
-  /* Top bar */
-  .topbar { background: var(--green); color: var(--cream); font-size: 14px; }
-  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 40px; flex-wrap: wrap; padding-block: 6px; }
-  .topbar a { display: inline-flex; align-items: center; gap: 7px; opacity: .9; transition: opacity .2s, color .2s; }
-  .topbar a:hover { opacity: 1; color: var(--tan-2); }
-  .topbar .group { display: flex; gap: 22px; flex-wrap: wrap; }
-  .ico { width: 15px; height: 15px; flex: none; }
+  /* Barber pole */
+  .pole { background: repeating-linear-gradient(-45deg, var(--violet) 0 8px, #fff 8px 16px, var(--ink) 16px 24px, #fff 24px 32px); background-size: 45.25px 45.25px; animation: pole 1.4s linear infinite; }
+  @keyframes pole { to { background-position: 0 45.25px; } }
+  .progress { position: fixed; top: 0; right: 0; width: 8px; height: 100vh; z-index: 70; background: rgba(255,255,255,.04); }
+  .progress .pole { position: absolute; left: 0; right: 0; top: 0; height: 0; border-radius: 0 0 4px 4px; }
 
   /* Header */
-  header.site {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(244,239,229,.94); backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--cream-2);
-    transition: box-shadow .3s;
-  }
-  header.site.scrolled { box-shadow: 0 6px 24px rgba(20,18,16,.08); }
-  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 86px; transition: height .3s var(--ease); }
-  header.site.scrolled .wrap { height: 68px; }
-  .badge {
-    width: 64px; height: 64px; border-radius: 50%;
-    background: var(--ink); color: var(--cream);
-    display: grid; place-items: center; position: relative;
-    border: 3px solid var(--tan); flex: none;
-    transition: width .3s var(--ease), height .3s var(--ease);
-  }
-  header.site.scrolled .badge { width: 52px; height: 52px; }
-  .badge b { font-family: "Bowlby One SC", sans-serif; font-weight: 400; font-size: 22px; line-height: 1; color: var(--tan-2); }
-  header.site.scrolled .badge b { font-size: 18px; }
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand-text { line-height: 1.1; }
-  .brand-text strong { font-family: "Bowlby One SC", sans-serif; font-weight: 400; font-size: 20px; display: block; }
-  .brand-text span { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-  nav.links { display: flex; align-items: center; gap: 30px; }
-  nav.links a:not(.btn) {
-    font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; position: relative; padding: 4px 0;
-  }
-  nav.links a:not(.btn)::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--tan);
-    transform: scaleX(0); transform-origin: right; transition: transform .3s var(--ease);
-  }
-  nav.links a:not(.btn):hover::after { transform: scaleX(1); transform-origin: left; }
+  header.site { position: fixed; inset: 0 0 auto 0; z-index: 60; transition: background .3s, border-color .3s, transform .35s var(--ease); border-bottom: 1px solid transparent; }
+  header.site.solid { background: rgba(13,13,15,.86); backdrop-filter: blur(12px); border-color: var(--line); }
+  header.site.hide { transform: translateY(-100%); }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo .mini-pole { width: 12px; height: 38px; border-radius: 6px; border: 2px solid #fff; }
+  .logo b { display: block; font-stretch: 125%; font-weight: 900; font-size: 22px; letter-spacing: .08em; line-height: 1; }
+  .logo small { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); margin-top: 4px; }
+  nav.main { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 600; }
+  nav.main a:not(.btn) { color: var(--muted); transition: color .2s; }
+  nav.main a:not(.btn):hover { color: var(--text); }
+  nav.main .btn { padding: 11px 20px; }
 
   /* Hero */
-  .hero { position: relative; min-height: min(88vh, 820px); display: grid; place-items: center; text-align: center; color: var(--cream); overflow: hidden; }
-  .hero-bg { position: absolute; inset: -6%; background: url("images/studio.jpg") center 60% / cover no-repeat; animation: kenburns 22s ease-in-out infinite alternate; will-change: transform; }
-  .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(14,20,17,.55) 0%, rgba(14,20,17,.72) 60%, rgba(14,20,17,.92) 100%); }
-  .hero-inner { position: relative; z-index: 2; padding: 90px 24px 110px; max-width: 980px; }
-  .hero .label { color: var(--tan-2); }
-  .hero h1 { font-size: clamp(46px, 8.2vw, 104px); margin: 20px 0 22px; }
-  .hero h1 .line { display: block; overflow: hidden; }
-  .hero h1 .line > span { display: inline-block; transform: translateY(105%); animation: rise 1s var(--ease) forwards; }
-  .hero h1 .line:nth-child(2) > span { animation-delay: .15s; color: var(--tan-2); }
-  .hero p.lead { font-size: 19px; max-width: 46ch; margin: 0 auto 36px; color: rgba(244,239,229,.86); }
-  .hero .ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .fade-in { opacity: 0; animation: fadeUp .9s var(--ease) forwards; }
-  .d1 { animation-delay: .35s; } .d2 { animation-delay: .5s; } .d3 { animation-delay: .65s; }
-  .scroll-cue { position: absolute; z-index: 2; bottom: 28px; left: 50%; transform: translateX(-50%); width: 26px; height: 42px; border: 2px solid rgba(244,239,229,.6); border-radius: 14px; }
-  .scroll-cue::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--tan-2); animation: cue 1.8s ease-in-out infinite; }
+  .hero { position: relative; min-height: 100vh; padding: 130px 0 70px; display: flex; align-items: center; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; width: 760px; height: 760px; right: -180px; top: 50%; transform: translateY(-50%); background: radial-gradient(circle, var(--glow), transparent 65%); filter: blur(20px); animation: led 6s ease-in-out infinite; pointer-events: none; }
+  @keyframes led { 50% { opacity: .55; transform: translateY(-50%) scale(1.08); } }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: center; position: relative; }
+  .status { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; position: relative; flex: none; }
+  .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 1.8s ease-out infinite; }
+  .dot.off { background: #f87171; }
+  @keyframes ping { to { transform: scale(3); opacity: 0; } }
+  .hero h1 { font-size: clamp(44px, 6.2vw, 96px); margin: 24px 0 24px; }
+  .hero h1 .row { display: block; overflow: hidden; padding-bottom: .04em; }
+  .hero h1 .row > span { display: inline-block; transform: translateY(110%); animation: up 1s var(--ease) forwards; }
+  .hero h1 .row:nth-child(2) > span { animation-delay: .12s; }
+  .hero h1 .row:nth-child(3) > span { animation-delay: .24s; color: var(--violet); }
+  @keyframes up { to { transform: none; } }
+  .hero p.lead { font-size: 19px; color: #c9c7c1; max-width: 33ch; margin-bottom: 34px; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .rating { display: flex; align-items: center; gap: 14px; margin-top: 34px; font-size: 15px; color: var(--muted); }
+  .rating .stars { color: var(--violet-2); letter-spacing: 3px; font-size: 17px; }
+  .rating b { color: var(--text); }
+  .in-1 { opacity: 0; animation: fade .9s var(--ease) .45s forwards; }
+  .in-2 { opacity: 0; animation: fade .9s var(--ease) .6s forwards; }
+  .in-3 { opacity: 0; animation: fade .9s var(--ease) .75s forwards; }
+  @keyframes fade { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-  @keyframes kenburns { from { transform: scale(1) translate(0,0); } to { transform: scale(1.12) translate(-1.5%, -2%); } }
-  @keyframes rise { to { transform: translateY(0); } }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-  @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+  /* Reel stack */
+  .stack { position: relative; height: 600px; }
+  .reel { position: absolute; top: 50%; left: 50%; width: 270px; aspect-ratio: 9/16; border-radius: 18px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 70px rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.08); transform: translate(-50%,-50%); transition: transform 1.1s var(--ease); }
+  .reel img { width: 100%; height: 100%; object-fit: cover; }
+  .reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0, transparent 22%, transparent 55%, rgba(0,0,0,.85) 100%); }
+  .reel .top, .reel .cap { position: absolute; left: 14px; right: 14px; z-index: 2; }
+  .reel .top { top: 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+  .avatar { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 900; background: var(--violet); color: #0b0613; box-shadow: 0 0 0 2px #fff; }
+  .reel .cap { bottom: 14px; font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .reel .cap .mono { display: block; font-size: 11px; color: rgba(255,255,255,.65); font-weight: 400; margin-top: 4px; }
+  .stack.fanned .reel:nth-child(1) { transform: translate(-108%, -47%) rotate(-9deg); }
+  .stack.fanned .reel:nth-child(2) { transform: translate(-50%, -53%) rotate(0deg); z-index: 3; }
+  .stack.fanned .reel:nth-child(3) { transform: translate(8%, -45%) rotate(8deg); }
+  .stack.fanned:hover .reel:nth-child(1) { transform: translate(-118%, -47%) rotate(-12deg); }
+  .stack.fanned:hover .reel:nth-child(3) { transform: translate(18%, -45%) rotate(11deg); }
 
-  /* Stats band + marquee */
-  .band { background: var(--green); color: var(--cream); }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
-  .stat { padding: 34px 12px; border-right: 1px solid rgba(244,239,229,.12); }
-  .stat:last-child { border-right: 0; }
-  .stat .num { font-family: "Bowlby One SC", sans-serif; font-size: clamp(34px, 4vw, 48px); line-height: 1; color: var(--tan-2); }
-  .stat .cap { margin-top: 8px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
-  .marquee { background: var(--tan); color: var(--ink); overflow: hidden; white-space: nowrap; padding: 14px 0; }
-  .marquee-track { display: inline-flex; animation: marquee 32s linear infinite; }
-  .marquee span { font-family: "Bowlby One SC", sans-serif; font-size: 20px; padding: 0 26px; }
-  .marquee span.dot { padding: 0; opacity: .6; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
+  /* Pole band */
+  .band { height: 20px; border-block: 2px solid #fff; }
 
-  section { padding: 110px 0; position: relative; }
-  .head { text-align: center; max-width: 720px; margin: 0 auto 60px; }
-  .head h2 { font-size: clamp(38px, 5.4vw, 64px); margin: 12px 0 16px; }
-  .head p { color: var(--muted); font-size: 18px; }
+  section { position: relative; padding: 120px 0; }
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; }
+  .sec-head h2 { font-size: clamp(38px, 4.8vw, 68px); margin-top: 14px; }
+  .sec-head p { color: var(--muted); font-size: 18px; max-width: 46ch; justify-self: end; }
 
-  /* About */
-  .about-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 70px; align-items: center; }
-  .about h2 { font-size: clamp(40px, 5.4vw, 66px); color: var(--tan); margin: 12px 0 24px; }
-  .about p { color: var(--ink-2); margin-bottom: 18px; font-size: 18px; }
-  .about .btn { margin-top: 14px; }
-  .collage { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
-  .collage figure:nth-child(2) { margin-top: 70px; }
-  .frame { overflow: hidden; border-radius: 4px; position: relative; background: var(--cream-2); }
-  .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-  .frame:hover img { transform: scale(1.06); }
-  .collage .frame { aspect-ratio: 3/4.2; box-shadow: 0 24px 50px rgba(20,18,16,.18); }
-  .collage figcaption { margin-top: 10px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  /* Cut picker */
+  .picker { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
+  .styles { list-style: none; border-top: 1px solid var(--line); }
+  .styles button { width: 100%; display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 10px; text-align: left; padding: 20px 4px; border-bottom: 1px solid var(--line); position: relative; transition: padding .35s var(--ease), color .3s; color: var(--muted); }
+  .styles button .n { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+  .styles button .t { font-stretch: 125%; font-weight: 800; font-size: clamp(22px, 2.6vw, 32px); text-transform: uppercase; line-height: 1; }
+  .styles button .go { opacity: 0; transform: translateX(-8px); transition: .3s var(--ease); color: var(--violet); font-size: 22px; }
+  .styles button:hover { color: var(--text); padding-left: 12px; }
+  .styles button[aria-pressed="true"] { color: var(--text); padding-left: 16px; }
+  .styles button[aria-pressed="true"] .go { opacity: 1; transform: none; }
+  .styles button::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 4px; border-radius: 2px; background: var(--violet); transform: scaleY(0); transition: transform .35s var(--ease); }
+  .styles button[aria-pressed="true"]::before { transform: scaleY(1); }
+  .viewer { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; position: sticky; top: 100px; }
+  .viewer .photo { grid-row: span 2; aspect-ratio: 3/4.3; border-radius: 16px; overflow: hidden; position: relative; background: var(--panel); }
+  .viewer .photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .6s, transform 1.2s var(--ease); }
+  .viewer .photo > img.on { opacity: 1; transform: none; }
+  .thumbs { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; z-index: 2; }
+  .thumbs button { width: 46px; height: 62px; border-radius: 8px; overflow: hidden; border: 2px solid rgba(255,255,255,.35); transition: border-color .2s, transform .2s; }
+  .thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+  .thumbs button.on { border-color: var(--violet); transform: translateY(-3px); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card h4 { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+  .card p { font-size: 16px; }
+  .card + .card { margin-top: 0; }
+  .spec { display: grid; gap: 22px; }
+  .quote { font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .quote a { display: inline-flex; gap: 6px; margin-top: 10px; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 400; color: var(--violet-2); }
+  .upkeep { display: flex; align-items: baseline; gap: 8px; }
+  .upkeep b { font-stretch: 125%; font-size: 34px; font-weight: 900; color: var(--violet); line-height: 1; }
+  .swap { transition: opacity .3s; }
+  .swap.out { opacity: 0; }
 
-  /* Checker divider */
-  .checker {
-    height: 44px;
-    background-color: var(--cream);
-    background-image:
-      linear-gradient(45deg, var(--ink) 25%, transparent 25%, transparent 75%, var(--ink) 75%),
-      linear-gradient(45deg, var(--ink) 25%, transparent 25%, transparent 75%, var(--ink) 75%);
-    background-size: 44px 44px;
-    background-position: 0 0, 22px 22px;
-    animation: checker 6s linear infinite;
-  }
-  @keyframes checker { to { background-position: 44px 0, 66px 22px; } }
+  /* Guard guide */
+  .guards { background: var(--concrete); color: var(--ink); overflow: hidden; }
+  .guards::before { content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none; background: radial-gradient(1200px 400px at 20% 10%, rgba(255,255,255,.6), transparent 60%), radial-gradient(800px 500px at 90% 90%, rgba(0,0,0,.08), transparent 60%); }
+  .guards .wrap { position: relative; }
+  .guards .kicker { color: #5a3aa8; }
+  .guards .sec-head p { color: #4a4946; }
+  .gauge { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
+  .readout .num { font-stretch: 125%; font-weight: 900; font-size: clamp(120px, 18vw, 230px); line-height: .8; letter-spacing: -.04em; }
+  .readout .num sup { font-size: .28em; vertical-align: top; margin-left: 6px; letter-spacing: 0; }
+  .readout .mm { font-family: "IBM Plex Mono", monospace; font-size: 20px; margin: 18px 0 14px; }
+  .readout .desc { font-size: 20px; max-width: 30ch; min-height: 3.2em; }
+  .slider { margin-top: 32px; }
+  .slider input { width: 100%; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) var(--p, 0%), rgba(0,0,0,.15) var(--p, 0%)); outline: none; }
+  .slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--violet); border: 4px solid var(--ink); cursor: grab; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .slider input::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--violet); border: 4px solid var(--ink); cursor: grab; }
+  .ticks { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: #55534e; margin-top: 10px; }
+  .ticks button { padding: 4px; color: inherit; }
+  .ticks button.on { color: var(--ink); font-weight: 600; }
+  .scalp { position: relative; height: 300px; background: var(--paper); border-radius: 18px; padding: 24px 24px 0 64px; display: flex; align-items: flex-end; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); overflow: hidden; }
+  .ruler { position: absolute; left: 16px; top: 24px; bottom: 40px; width: 36px; font-family: "IBM Plex Mono", monospace; font-size: 10px; color: #8a877f; }
+  .ruler span { position: absolute; left: 0; right: 0; border-top: 1px solid #c9c5bb; padding-top: 1px; }
+  .strands { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; gap: 3px; padding-bottom: 16px; }
+  .strands i { flex: 1; background: linear-gradient(180deg, #2b2420, #0f0c0a); border-radius: 3px 3px 0 0; transform-origin: bottom; transition: height .55s var(--ease); }
+  .skin { position: absolute; left: 64px; right: 24px; bottom: 0; height: 16px; background: #d9a98b; border-radius: 6px 6px 0 0; }
+  .gauge-note { margin-top: 20px; font-size: 14px; color: #55534e; }
 
-  /* Prices */
-  .prices { background: var(--green-2); color: var(--cream); overflow: hidden; }
-  .prices::before {
-    content: ""; position: absolute; inset: 0; opacity: .06; pointer-events: none;
-    background-image: repeating-linear-gradient(135deg, var(--cream) 0 2px, transparent 2px 22px);
-  }
-  .prices .head p { color: rgba(244,239,229,.7); }
-  .menu { max-width: 860px; margin: 0 auto; border: 1.5px solid rgba(184,151,90,.5); padding: 56px 60px; position: relative; background: var(--green-2); }
-  .menu::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(184,151,90,.25); pointer-events: none; }
-  .item { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 14px; padding: 18px 0; }
-  .item + .item { border-top: 1px solid rgba(244,239,229,.08); }
-  .item h3 { font-size: 20px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-  .item .dots { border-bottom: 2px dotted rgba(184,151,90,.5); transform: translateY(-6px); }
-  .item .price { font-family: "Bowlby One SC", sans-serif; font-size: 30px; color: var(--tan-2); }
-  .item .meta { grid-column: 1 / -1; font-size: 15px; color: rgba(244,239,229,.6); margin-top: -8px; }
-  .item .pop { display: inline-block; margin-left: 10px; font-size: 11px; letter-spacing: .14em; background: var(--tan); color: var(--ink); padding: 3px 8px; border-radius: 2px; vertical-align: middle; }
-  .menu-foot { text-align: center; margin-top: 40px; }
-  .menu-foot small { display: block; margin-top: 16px; color: rgba(244,239,229,.6); font-size: 14px; }
+  /* Prices: receipt */
+  .prices-grid { display: grid; grid-template-columns: 1fr 460px; gap: 70px; align-items: center; }
+  .prices-copy h2 { font-size: clamp(38px, 4.8vw, 68px); margin: 14px 0 24px; }
+  .prices-copy p { color: var(--muted); font-size: 18px; max-width: 40ch; margin-bottom: 16px; }
+  .printer { position: relative; }
+  .printer .slot { height: 14px; border-radius: 8px; background: #000; box-shadow: inset 0 3px 6px rgba(255,255,255,.08), 0 0 0 1px var(--line); margin: 0 -14px; position: relative; z-index: 2; }
+  .receipt { background: var(--paper); color: var(--ink); font-family: "IBM Plex Mono", monospace; font-size: 14px; padding: 34px 30px 40px; margin-top: -6px; transform: rotate(-1.2deg); transform-origin: top center;
+    -webkit-mask: radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0 / 18px 100% repeat-x; mask: radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0 / 18px 100% repeat-x;
+    clip-path: inset(0 0 100% 0); transition: clip-path 1.8s steps(18, end); box-shadow: 0 30px 60px rgba(0,0,0,.4); }
+  .printer.in .receipt { clip-path: inset(0 0 -20px 0); }
+  .receipt .c { text-align: center; }
+  .receipt .shop { font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 900; font-size: 26px; letter-spacing: .12em; }
+  .receipt .small { font-size: 12px; color: #5d5a53; }
+  .receipt hr { border: 0; border-top: 1.5px dashed #a8a397; margin: 18px 0; }
+  .receipt .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 7px 0; }
+  .receipt .row .d { grid-column: 1; font-size: 12px; color: #6b675e; }
+  .receipt .row strong { font-weight: 600; }
+  .receipt .row a { display: contents; }
+  .receipt .row:hover strong { color: #5a3aa8; }
+  .barcode { height: 54px; margin: 22px auto 8px; width: 82%; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px, var(--ink) 9px 12px, transparent 12px 13px, var(--ink) 13px 14px, transparent 14px 18px); }
 
-  /* Gallery */
-  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .gallery .frame { aspect-ratio: 3/4; cursor: zoom-in; }
-  .gallery .frame::after {
-    content: "＋"; position: absolute; inset: 0; display: grid; place-items: center;
-    font-size: 40px; color: var(--cream); background: rgba(30,58,47,.45);
-    opacity: 0; transition: opacity .35s;
-  }
-  .gallery .frame:hover::after { opacity: 1; }
-  .gallery-cta { text-align: center; margin-top: 48px; }
+  /* Reels strip */
+  .reels-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+  .reels-head h2 { font-size: clamp(38px, 4.8vw, 68px); margin-top: 14px; }
+  .arrows { display: flex; gap: 10px; }
+  .arrows button { width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 20px; transition: border-color .2s, background .2s, color .2s; }
+  .arrows button:hover { border-color: var(--violet); background: var(--violet); color: #0b0613; }
+  .strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px max(28px, calc((100vw - var(--max)) / 2 + 28px)) 30px; scrollbar-width: none; cursor: grab; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip.drag { cursor: grabbing; scroll-snap-type: none; }
+  .strip .reel { position: relative; top: auto; left: auto; transform: none; flex: 0 0 250px; scroll-snap-align: start; transition: transform .4s var(--ease), box-shadow .4s; box-shadow: none; }
+  .strip .reel img { transition: transform .8s var(--ease); pointer-events: none; }
+  .strip .reel:hover { transform: translateY(-8px); box-shadow: 0 0 0 2px var(--violet), 0 20px 50px var(--glow); }
+  .strip .reel:hover img { transform: scale(1.05); }
+  .play { position: absolute; top: 12px; right: 12px; z-index: 2; width: 18px; height: 18px; }
 
-  /* Lightbox */
-  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(10,12,11,.92); display: grid; place-items: center; padding: 30px; opacity: 0; pointer-events: none; transition: opacity .35s; }
-  .lightbox.open { opacity: 1; pointer-events: auto; }
-  .lightbox img { max-height: 88vh; max-width: min(92vw, 560px); border-radius: 4px; transform: scale(.92); transition: transform .45s var(--ease); }
-  .lightbox.open img { transform: scale(1); }
-  .lb-btn { position: absolute; background: none; border: 0; color: var(--cream); font-size: 34px; cursor: pointer; width: 56px; height: 56px; border-radius: 50%; transition: background .2s; }
-  .lb-btn:hover { background: rgba(244,239,229,.1); }
-  .lb-close { top: 18px; right: 18px; }
-  .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
-  .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+  /* Studio */
+  .studio { background: #0a0a0b; overflow: hidden; }
+  .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+  .studio-photos { position: relative; height: 640px; }
+  .studio-photos .ph { position: absolute; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+  .studio-photos .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .studio-photos .a { left: 0; top: 0; width: 62%; height: 78%; }
+  .studio-photos .b { right: 0; bottom: 0; width: 50%; height: 62%; border: 6px solid #0a0a0b; }
+  .studio-photos .sign { position: absolute; left: 8%; bottom: 6%; z-index: 3; font-stretch: 125%; font-weight: 900; letter-spacing: .3em; font-size: 22px; color: #fff; text-shadow: 0 0 18px var(--violet), 0 0 2px #fff; animation: flicker 7s infinite; }
+  @keyframes flicker { 0%, 18%, 22%, 100% { opacity: 1; } 20% { opacity: .35; } 61% { opacity: 1; } 62% { opacity: .5; } 63% { opacity: 1; } }
+  .studio h2 { font-size: clamp(38px, 4.8vw, 68px); margin: 14px 0 26px; }
+  .studio p { color: #c2c0ba; font-size: 18px; margin-bottom: 18px; max-width: 46ch; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: 34px; }
+  .facts div { padding: 18px 14px 0 0; }
+  .facts b { display: block; font-stretch: 125%; font-weight: 900; font-size: 30px; line-height: 1.05; }
+  .facts span { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); }
 
   /* Reviews */
-  .reviews-sec { background: var(--cream-2); }
-  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .review { background: var(--cream); padding: 38px 32px; border-top: 4px solid var(--tan); display: flex; flex-direction: column; gap: 18px; transition: transform .35s var(--ease), box-shadow .35s; }
-  .review:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(20,18,16,.1); }
-  .stars { color: var(--tan); letter-spacing: 4px; font-size: 18px; }
-  .review q { font-size: 19px; color: var(--ink-2); quotes: "“" "”"; }
-  .review .who { margin-top: auto; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .reviews { text-align: center; }
+  .reviews .big-stars { font-size: 26px; letter-spacing: 8px; color: var(--violet); }
+  .rv { max-width: 900px; margin: 30px auto 26px; min-height: 230px; display: grid; place-items: center; }
+  .rv q { font-stretch: 112%; font-weight: 700; font-size: clamp(26px, 3.6vw, 46px); line-height: 1.18; quotes: "“" "”"; transition: opacity .45s, transform .45s var(--ease); }
+  .rv .who { margin-top: 22px; font-family: "IBM Plex Mono", monospace; color: var(--muted); font-size: 14px; transition: opacity .45s; }
+  .rv.out q, .rv.out .who { opacity: 0; transform: translateY(10px); }
+  .pips { display: flex; justify-content: center; gap: 8px; }
+  .pips button { width: 28px; height: 4px; border-radius: 2px; background: var(--line); transition: background .3s, width .3s; }
+  .pips button.on { background: var(--violet); width: 46px; }
+  .rv-meta { margin-top: 30px; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); }
 
   /* Visit */
-  .visit-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: stretch; }
-  .visit-photo { aspect-ratio: auto; min-height: 520px; }
-  .visit-photo .tag { position: absolute; left: 20px; bottom: 20px; background: var(--green); color: var(--cream); padding: 12px 18px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
-  .info h2 { font-size: clamp(38px, 5vw, 58px); margin: 12px 0 26px; }
-  .contact-list { list-style: none; display: grid; gap: 14px; margin-bottom: 30px; }
-  .contact-list a, .contact-list div { display: flex; gap: 16px; align-items: flex-start; font-size: 18px; }
-  .contact-list a:hover strong { color: var(--tan); }
-  .contact-list .ic { width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: var(--cream); display: grid; place-items: center; flex: none; transition: transform .3s var(--ease), background .3s; }
-  .contact-list a:hover .ic { transform: rotate(-10deg) scale(1.08); background: var(--tan); color: var(--ink); }
-  .contact-list .ic svg { width: 19px; height: 19px; }
-  .contact-list small { display: block; font-size: 14px; color: var(--muted); }
-  .contact-list strong { font-weight: 700; transition: color .2s; }
-  .hours { list-style: none; border-top: 1px solid var(--cream-2); margin-bottom: 26px; }
-  .hours li { display: flex; justify-content: space-between; padding: 11px 4px; border-bottom: 1px solid var(--cream-2); }
-  .hours li.today { background: var(--green); color: var(--cream); padding-inline: 14px; font-weight: 700; }
-  .hours .closed { color: var(--muted); }
-  .hours li.today .closed { color: var(--cream); }
-  .status { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 18px; }
-  .pulse { width: 10px; height: 10px; border-radius: 50%; background: #3f9a5b; position: relative; }
-  .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 1.8s ease-out infinite; }
-  .pulse.closed { background: #b5543f; }
-  @keyframes ping { to { transform: scale(2.8); opacity: 0; } }
-  .map { margin-top: 30px; height: 260px; border-radius: 4px; overflow: hidden; border: 1px solid var(--cream-2); }
-  .map iframe { width: 100%; height: 100%; border: 0; filter: sepia(.25) saturate(.8); }
-  .policy { background: var(--cream-2); padding: 22px 24px; border-left: 4px solid var(--tan); font-size: 15px; color: var(--ink-2); }
-  .policy b { display: block; margin-bottom: 6px; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: var(--ink); }
+  .visit { background: var(--panel); border-top: 1px solid var(--line); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .visit h2 { font-size: clamp(38px, 4.8vw, 68px); margin: 14px 0 30px; }
+  .lines { display: grid; gap: 2px; margin-bottom: 30px; }
+  .lines a { display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); transition: padding .3s var(--ease), color .2s; }
+  .lines a:hover { padding-left: 10px; color: var(--violet-2); }
+  .lines .k { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+  .lines .v { font-size: 18px; font-weight: 600; }
+  .lines .x { color: var(--muted); }
+  .hours { list-style: none; font-family: "IBM Plex Mono", monospace; font-size: 15px; }
+  .hours li { display: flex; justify-content: space-between; padding: 12px 16px; border-radius: 8px; }
+  .hours li.today { background: var(--violet); color: #0b0613; font-weight: 600; }
+  .hours .off { color: var(--muted); }
+  .hours li.today .off { color: #0b0613; }
+  .map { height: 100%; min-height: 420px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); position: relative; }
+  .map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(.9) contrast(.9) brightness(.9); }
+  .pin-note { position: absolute; left: 16px; bottom: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; max-width: 280px; }
+  .pin-note b { display: block; margin-bottom: 2px; }
+  .notes { margin-top: 26px; display: grid; gap: 10px; font-size: 15px; color: #c2c0ba; }
+  .notes span { display: flex; gap: 10px; }
+  .notes span::before { content: "✂"; color: var(--violet); }
 
-  /* CTA */
-  .cta { position: relative; color: var(--cream); text-align: center; padding: 150px 0; overflow: hidden; }
-  .cta-bg { position: absolute; inset: -20% 0; background: url("images/shop.jpg") center / cover no-repeat; will-change: transform; }
-  .cta::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(22,44,35,.82); }
-  .cta .wrap { position: relative; z-index: 2; }
-  .cta h2 { font-size: clamp(44px, 8vw, 100px); margin: 14px 0 34px; }
-  .cta .ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  /* Footer */
+  footer { padding: 90px 0 40px; border-top: 1px solid var(--line); overflow: hidden; }
+  .book-big { display: block; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 14vw, 210px); line-height: .85; letter-spacing: -.02em; transition: color .3s; }
+  .book-big span { display: inline-block; transition: transform .5s var(--ease); }
+  .book-big:hover { color: var(--violet); }
+  .book-big:hover span { transform: translateX(18px); }
+  .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 50px; padding-top: 26px; border-top: 1px solid var(--line); font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); }
+  .foot a:hover { color: var(--text); }
 
-  footer { background: var(--ink); color: rgba(244,239,229,.75); padding: 70px 0 40px; font-size: 15px; }
-  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
-  footer h4 { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--tan-2); margin-bottom: 16px; }
-  footer a:hover { color: var(--cream); }
-  footer .stack { display: grid; gap: 8px; }
-  .foot-brand { font-family: "Bowlby One SC", sans-serif; font-size: 30px; color: var(--cream); line-height: 1.1; margin-bottom: 12px; }
-  .foot-bottom { border-top: 1px solid rgba(244,239,229,.12); padding-top: 26px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; }
-  .ig-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 10px 16px; border: 1px solid rgba(244,239,229,.25); border-radius: 4px; transition: border-color .2s, color .2s; }
-  .ig-btn:hover { border-color: var(--tan); color: var(--tan-2); }
+  .mbar { display: none; }
 
-  .mobile-bar { display: none; }
+  /* Reveal */
+  .rv-up { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+  .rv-up.in { opacity: 1; transform: none; }
 
-  /* Scroll reveal */
-  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
-  .reveal.left { transform: translateX(-50px); }
-  .reveal.right { transform: translateX(50px); }
-  .reveal.zoom { transform: scale(.92); }
-  .reveal.in { opacity: 1; transform: none; }
-
-  @media (max-width: 960px) {
-    nav.links a:not(.btn) { display: none; }
-    .about-grid, .visit-grid { grid-template-columns: 1fr; gap: 50px; }
-    .reviews { grid-template-columns: 1fr; }
-    .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .stat:nth-child(2) { border-right: 0; }
-    .stat:nth-child(-n+2) { border-bottom: 1px solid rgba(244,239,229,.12); }
-    .foot-grid { grid-template-columns: 1fr 1fr; }
-    .visit-photo { min-height: 420px; }
+  @media (max-width: 1000px) {
+    nav.main a:not(.btn) { display: none; }
+    .hero-grid, .picker, .gauge, .prices-grid, .studio-grid, .visit-grid, .sec-head { grid-template-columns: 1fr; }
+    .sec-head p { justify-self: start; }
+    .stack { height: 520px; }
+    .viewer { position: static; }
+    .prices-grid { gap: 50px; }
+    .printer { max-width: 460px; }
+    .studio-photos { height: 540px; }
+    .progress { display: none; }
   }
   @media (max-width: 640px) {
     body { font-size: 16px; }
-    .wrap { padding: 0 16px; }
-    section { padding: 80px 0; }
-    .topbar .hide-sm { display: none; }
-    .topbar .wrap { justify-content: center; }
-    header.site .wrap { height: 70px; }
-    .badge { width: 50px; height: 50px; } .badge b { font-size: 17px; }
-    .brand-text strong { font-size: 17px; }
-    nav.links .btn { padding: 11px 16px; font-size: 12px; }
-    .menu { padding: 36px 22px; }
-    .item h3 { font-size: 16px; }
-    .item .price { font-size: 24px; }
-    .collage figure:nth-child(2) { margin-top: 40px; }
-    .foot-grid { grid-template-columns: 1fr; }
-    .scroll-cue { display: none; }
-    .lb-prev, .lb-next { top: auto; bottom: 20px; transform: none; }
-    .mobile-bar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
-      transform: translateY(140%); transition: transform .45s var(--ease);
-    }
-    .mobile-bar.show { transform: none; }
-    .mobile-bar .btn { box-shadow: 0 10px 26px rgba(0,0,0,.35); padding: 15px 10px; }
+    .wrap { padding: 0 18px; }
+    section { padding: 86px 0; }
+    header.site .wrap { height: 66px; }
+    .logo b { font-size: 19px; }
+    .hero { padding-top: 110px; min-height: 0; }
+    .stack { height: 430px; margin-top: 10px; }
+    .reel { width: 190px; }
+    .stack.fanned .reel:nth-child(1) { transform: translate(-100%, -47%) rotate(-8deg); }
+    .stack.fanned .reel:nth-child(3) { transform: translate(0%, -45%) rotate(7deg); }
+    .viewer { grid-template-columns: 1fr; }
+    .viewer .photo { grid-row: auto; }
+    .scalp { height: 230px; }
+    .receipt { padding: 28px 20px 34px; font-size: 13px; }
+    .strip .reel { flex-basis: 210px; }
+    .strip { padding-inline: 18px; }
+    .studio-photos { height: 440px; }
+    .lines a { grid-template-columns: 1fr auto; }
+    .lines .k { grid-column: 1 / -1; }
+    .facts b { font-size: 24px; }
+    .mbar { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 80; transform: translateY(150%); transition: transform .45s var(--ease); }
+    .mbar.show { transform: none; }
+    .mbar .btn { justify-content: center; padding: 15px 10px; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+    .mbar .btn-ghost { background: var(--bg); }
     footer { padding-bottom: 110px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-    .reveal { opacity: 1; transform: none; }
-    .hero h1 .line > span { transform: none; }
-    .fade-in { opacity: 1; }
+    .rv-up, .in-1, .in-2, .in-3 { opacity: 1; transform: none; }
+    .hero h1 .row > span { transform: none; }
+    .receipt { clip-path: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- SVG icons -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></symbol>
-  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.9 8.2c-.1-1.6-.4-3-1.6-4.2-1.2-1.2-2.6-1.5-4.2-1.6-1.6-.1-6.6-.1-8.2 0-1.6.1-3 .4-4.2 1.6C2.5 5.2 2.1 6.6 2 8.2c-.1 1.6-.1 6.6 0 8.2.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.5 4.2 1.6 1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.5-2.6 1.6-4.2.1-1.6.1-6.6 0-8.2Zm-2.1 10a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.4-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9Z"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 3.2 3.2-1.4 1.4L11 13.2V6h2Z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4 7.3V17h16V7.3l-8 4.9Z"/></symbol>
-</svg>
+<div class="progress" aria-hidden="true"><div class="pole" id="poleFill"></div></div>
 
-<div class="topbar">
+<header class="site" id="hdr">
   <div class="wrap">
-    <div class="group">
-      <a href="https://maps.google.com/?q=6-8+Wokingham+Road,+Reading+RG6+1JG" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>6-8 Wokingham Road, Reading RG6 1JG</a>
-      <a class="hide-sm" href="tel:+447402474007"><svg class="ico"><use href="#i-phone"/></svg>07402 474007</a>
-    </div>
-    <div class="group hide-sm">
-      <a href="https://www.instagram.com/ameenkharkowa/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg>@ameenkharkowa</a>
-    </div>
-  </div>
-</div>
-
-<header class="site" id="siteHeader">
-  <div class="wrap">
-    <a href="#top" class="brand" aria-label="Ameen, home">
-      <span class="badge"><b>AK</b></span>
-      <span class="brand-text"><strong>Ameen</strong><span>Reading Barber</span></span>
+    <a href="#top" class="logo" aria-label="Ameen, back to top">
+      <span class="mini-pole pole" aria-hidden="true"></span>
+      <span><b>AMEEN</b><small>Options Studios · Reading</small></span>
     </a>
-    <nav class="links">
-      <a href="#about">About</a>
+    <nav class="main">
+      <a href="#cuts">Cuts</a>
+      <a href="#guards">Guards</a>
       <a href="#prices">Prices</a>
-      <a href="#work">Work</a>
+      <a href="#studio">Studio</a>
       <a href="#visit">Visit</a>
-      <a class="btn btn-green" href="https://options.setmore.com/" target="_blank" rel="noopener">Book now</a>
+      <a class="btn btn-violet" href="https://options.setmore.com/" target="_blank" rel="noopener">Book in</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
 
-<section class="hero" style="padding:0">
-  <div class="hero-bg" id="heroBg" role="img" aria-label="Inside Options Studios, the barber chair under purple lighting"></div>
-  <div class="hero-inner">
-    <div class="label fade-in">Options Studios · Reading, Berkshire</div>
-    <h1 class="display">
-      <span class="line"><span>Sharp cuts.</span></span>
-      <span class="line"><span>Done properly.</span></span>
-    </h1>
-    <p class="lead fade-in d1">Fades, tapers, scissor work and beard shaping by Ameen. Rated 5.0 from 245 reviews.</p>
-    <div class="ctas fade-in d2">
-      <a class="btn btn-tan" href="https://options.setmore.com/" target="_blank" rel="noopener">Book a haircut</a>
-      <a class="btn btn-line" href="tel:+447402474007">Call 07402 474007</a>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status in-1" id="status"><span class="dot"></span><span>6-8 Wokingham Rd, Reading</span></div>
+      <h1 class="wide">
+        <span class="row"><span>Premium</span></span>
+        <span class="row"><span>barber studio</span></span>
+        <span class="row"><span>in Reading.</span></span>
+      </h1>
+      <p class="lead in-2">Burst fades, tapers, mullets and curly hair. Cut by Ameen at Options Studios, his own place on Wokingham Road.</p>
+      <div class="ctas in-3">
+        <a class="btn btn-violet" href="https://options.setmore.com/" target="_blank" rel="noopener">Book a haircut <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="tel:+447402474007">07402 474007</a>
+      </div>
+      <div class="rating in-3"><span class="stars">★★★★★</span><span><b>5.0</b> from 245 reviews</span></div>
     </div>
-  </div>
-  <div class="scroll-cue" aria-hidden="true"></div>
-</section>
-
-<div class="band">
-  <div class="wrap stats">
-    <div class="stat reveal"><div class="num"><span data-count="5.0" data-dec="1">0</span></div><div class="cap">Star rating</div></div>
-    <div class="stat reveal" style="--d:.1s"><div class="num"><span data-count="245">0</span></div><div class="cap">5-star reviews</div></div>
-    <div class="stat reveal" style="--d:.2s"><div class="num">£<span data-count="35">0</span></div><div class="cap">Haircut from</div></div>
-    <div class="stat reveal" style="--d:.3s"><div class="num"><span data-count="5">0</span></div><div class="cap">Days a week</div></div>
-  </div>
-</div>
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Skin fades</span><span class="dot">✦</span><span>Low tapers</span><span class="dot">✦</span><span>Burst fades</span><span class="dot">✦</span><span>Textured crops</span><span class="dot">✦</span><span>Modern mullets</span><span class="dot">✦</span><span>Curly cuts</span><span class="dot">✦</span><span>Scissor work</span><span class="dot">✦</span><span>Beard shaping</span><span class="dot">✦</span>
-    <span>Skin fades</span><span class="dot">✦</span><span>Low tapers</span><span class="dot">✦</span><span>Burst fades</span><span class="dot">✦</span><span>Textured crops</span><span class="dot">✦</span><span>Modern mullets</span><span class="dot">✦</span><span>Curly cuts</span><span class="dot">✦</span><span>Scissor work</span><span class="dot">✦</span><span>Beard shaping</span><span class="dot">✦</span>
-  </div>
-</div>
-
-<section id="about" class="about">
-  <div class="wrap about-grid">
-    <div class="reveal left">
-      <div class="label tan">The barber</div>
-      <h2 class="display">Proper cuts.<br>No rush.</h2>
-      <p>Ameen takes his time with every client. He listens to what you want, tells you honestly what will suit your hair, and pays attention to the small details that make a cut sit right for weeks.</p>
-      <p>Whether it's a clean skin fade, a textured crop, curly hair that other barbers struggle with, or a full transformation, you'll leave looking sharp and feeling good.</p>
-      <p>You'll find him at <strong>Options Studios</strong>, his own barber studio on Wokingham Road in Reading.</p>
-      <a class="btn btn-green" href="https://options.setmore.com/" target="_blank" rel="noopener">Book with Ameen</a>
-    </div>
-    <div class="collage">
-      <figure class="reveal" style="--d:.1s">
-        <div class="frame"><img src="images/studio-ameen.jpg" alt="Ameen sitting in the barber chair at Options Studios" loading="lazy"></div>
-        <figcaption>Options Studios</figcaption>
-      </figure>
-      <figure class="reveal" style="--d:.25s">
-        <div class="frame"><img src="images/ameen.jpg" alt="Ameen washing a client's hair at the basin" loading="lazy"></div>
-        <figcaption>Every detail counts</figcaption>
-      </figure>
+    <div class="stack" id="stack" aria-label="Recent cuts from Ameen's Instagram">
+      <a class="reel" href="https://www.instagram.com/p/DT8dEGQiCeQ/" target="_blank" rel="noopener">
+        <img src="images/cut-12.jpg" alt="12 guard tapered mullet">
+        <div class="top"><span class="avatar">A</span>ameenkharkowa</div>
+        <div class="cap">12 guard tapered mullet<span class="mono">#Reading #barber</span></div>
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/DgVRUnnxR46/" target="_blank" rel="noopener">
+        <img src="images/cut-1.jpg" alt="Curly textured cut with a taper">
+        <div class="top"><span class="avatar">A</span>ameenkharkowa</div>
+        <div class="cap">Got him date ready<span class="mono">#Readingbarber</span></div>
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/DYVKPF0RP1-/" target="_blank" rel="noopener">
+        <img src="images/cut-7.jpg" alt="Burst fade mullet">
+        <div class="top"><span class="avatar">A</span>ameenkharkowa</div>
+        <div class="cap">The U<span class="mono">#burstfade #Readingbarber</span></div>
+      </a>
     </div>
   </div>
 </section>
 
-<div class="checker" aria-hidden="true"></div>
+<div class="band pole" aria-hidden="true"></div>
 
-<section id="prices" class="prices">
+<!-- CUT PICKER -->
+<section id="cuts">
   <div class="wrap">
-    <div class="head reveal">
-      <div class="label tan">The menu</div>
-      <h2 class="display">Services &amp; prices</h2>
-      <p>Simple, honest pricing. Book your slot online in under a minute.</p>
+    <div class="sec-head">
+      <div>
+        <div class="kicker rv-up">// find your cut</div>
+        <h2 class="wide rv-up">What are you<br>going for?</h2>
+      </div>
+      <p class="rv-up">Pick a style to see Ameen's work, what to ask for, and how often you'll need to come back. Not sure? Bring a photo and he'll tell you straight what suits your hair.</p>
     </div>
-    <div class="menu reveal zoom">
-      <div class="item reveal" style="--d:.05s"><h3>Haircut</h3><span class="dots"></span><span class="price">£35</span><div class="meta">45 minutes</div></div>
-      <div class="item reveal" style="--d:.12s"><h3>Haircut &amp; beard <span class="pop">Popular</span></h3><span class="dots"></span><span class="price">£40</span><div class="meta">1 hour</div></div>
-      <div class="item reveal" style="--d:.19s"><h3>Full works</h3><span class="dots"></span><span class="price">£20</span><div class="meta">20 minutes</div></div>
-      <div class="item reveal" style="--d:.26s"><h3>Out of hours haircut</h3><span class="dots"></span><span class="price">£45</span><div class="meta">45 minutes · outside normal opening times</div></div>
-      <div class="item reveal" style="--d:.33s"><h3>Out of hours cut &amp; beard</h3><span class="dots"></span><span class="price">£50</span><div class="meta">1 hour · outside normal opening times</div></div>
-      <div class="menu-foot">
-        <a class="btn btn-tan" href="https://options.setmore.com/" target="_blank" rel="noopener">Book your appointment</a>
-        <small>Cash preferred where possible</small>
+    <div class="picker">
+      <ul class="styles" id="styles"></ul>
+      <div class="viewer rv-up">
+        <div class="photo" id="photo"><div class="thumbs" id="thumbs"></div></div>
+        <div class="spec">
+          <div class="card swap" id="quoteCard"><h4>From his Instagram</h4><div class="quote" id="quote"></div></div>
+          <div class="card swap" id="askCard"><h4>Ask for</h4><p id="ask"></p></div>
+        </div>
+        <div class="spec">
+          <div class="card swap" id="upCard"><h4>Come back every</h4><div class="upkeep"><b id="weeks"></b><span>weeks</span></div></div>
+          <a class="btn btn-violet" style="justify-content:center" href="https://options.setmore.com/" target="_blank" rel="noopener">Book this cut <span class="arrow">→</span></a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="checker" aria-hidden="true"></div>
-
-<section id="work">
+<!-- GUARD GUIDE -->
+<section id="guards" class="guards">
   <div class="wrap">
-    <div class="head reveal">
-      <div class="label tan">Recent work</div>
-      <h2 class="display">Fresh off the chair</h2>
-      <p>A few recent cuts from the studio. Tap any photo to see it bigger.</p>
+    <div class="sec-head">
+      <div>
+        <div class="kicker rv-up">// know your numbers</div>
+        <h2 class="wide rv-up">Grade 2 or 3?</h2>
+      </div>
+      <p class="rv-up">Never sure what number to ask for? Slide through the clipper guards and see how much length each one leaves.</p>
     </div>
-    <div class="gallery" id="gallery">
-      <div class="frame reveal" style="--d:0s"><img src="images/cut-1.jpg" alt="Textured curly fringe with a clean taper" loading="lazy"></div>
-      <div class="frame reveal" style="--d:.08s"><img src="images/cut-2.jpg" alt="Curly top with a low taper fade" loading="lazy"></div>
-      <div class="frame reveal" style="--d:.16s"><img src="images/cut-4.jpg" alt="Textured crop with a taper" loading="lazy"></div>
-      <div class="frame reveal" style="--d:.24s"><img src="images/cut-5.jpg" alt="Curly modern mullet" loading="lazy"></div>
-      <div class="frame reveal" style="--d:0s"><img src="images/cut-6.jpg" alt="Skin fade transformation" loading="lazy"></div>
-      <div class="frame reveal" style="--d:.08s"><img src="images/cut-7.jpg" alt="Burst fade" loading="lazy"></div>
-      <div class="frame reveal" style="--d:.16s"><img src="images/cut-8.jpg" alt="Clean back taper" loading="lazy"></div>
-      <div class="frame reveal" style="--d:.24s"><img src="images/cut-9.jpg" alt="Curly haircut with a taper" loading="lazy"></div>
-      <div class="frame reveal" style="--d:0s"><img src="images/cut-10.jpg" alt="Textured flow haircut" loading="lazy"></div>
-      <div class="frame reveal" style="--d:.08s"><img src="images/cut-11.jpg" alt="Back taper detail" loading="lazy"></div>
-      <div class="frame reveal" style="--d:.16s"><img src="images/cut-12.jpg" alt="Tapered mullet" loading="lazy"></div>
-      <div class="frame reveal" style="--d:.24s"><img src="images/cut-13.jpg" alt="Burst fade with a textured fringe" loading="lazy"></div>
-    </div>
-    <div class="gallery-cta reveal">
-      <a class="btn btn-green" href="https://www.instagram.com/ameenkharkowa/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg>See more on Instagram</a>
+    <div class="gauge">
+      <div class="readout rv-up">
+        <div class="num"><span id="gNum">2</span><sup>GUARD</sup></div>
+        <div class="mm" id="gMm">6 mm · 1/4"</div>
+        <div class="desc" id="gDesc"></div>
+        <div class="slider">
+          <input type="range" id="gRange" min="0" max="9" step="1" value="3" aria-label="Clipper guard number">
+          <div class="ticks" id="gTicks"></div>
+        </div>
+      </div>
+      <div class="rv-up" style="--d:.15s">
+        <div class="scalp" aria-hidden="true">
+          <div class="ruler" id="ruler"></div>
+          <div class="strands" id="strands"></div>
+          <div class="skin"></div>
+        </div>
+        <div class="gauge-note">Guard lengths are approximate and vary a little between clipper brands.</div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="reviews-sec" id="reviews">
+<!-- PRICES -->
+<section id="prices">
+  <div class="wrap prices-grid">
+    <div class="prices-copy">
+      <div class="kicker rv-up">// prices</div>
+      <h2 class="wide rv-up">No surprises<br>at the till.</h2>
+      <p class="rv-up">Book online, pay in the shop. Cash is preferred where possible.</p>
+      <p class="rv-up">Can't make normal hours? Out of hours slots are there for early starts and late finishes.</p>
+      <a class="btn btn-violet rv-up" href="https://options.setmore.com/" target="_blank" rel="noopener">See available times <span class="arrow">→</span></a>
+    </div>
+    <div class="printer" id="printer">
+      <div class="slot"></div>
+      <div class="receipt">
+        <div class="c"><div class="shop">OPTIONS</div><div class="small">6-8 WOKINGHAM ROAD<br>READING RG6 1JG<br>07402 474007</div></div>
+        <hr>
+        <div class="row"><strong>HAIRCUT</strong><strong>£35.00</strong><span class="d">45 min</span></div>
+        <div class="row"><strong>HAIRCUT + BEARD</strong><strong>£40.00</strong><span class="d">1 hr</span></div>
+        <div class="row"><strong>FULL WORKS</strong><strong>£20.00</strong><span class="d">20 min</span></div>
+        <div class="row"><strong>OUT OF HOURS CUT</strong><strong>£45.00</strong><span class="d">45 min</span></div>
+        <div class="row"><strong>OUT OF HOURS CUT + BEARD</strong><strong>£50.00</strong><span class="d">1 hr</span></div>
+        <hr>
+        <div class="small">* CASH PREFERRED WHERE POSSIBLE<br>* 15 MIN GRACE FOR LATE ARRIVALS<br>* PARKING ROUND THE BACK</div>
+        <hr>
+        <div class="c small">BARBER: AMEEN<br>5.0 ★ · 245 REVIEWS</div>
+        <div class="barcode"></div>
+        <div class="c small">THANKS, SEE YOU IN 3 WEEKS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band pole" aria-hidden="true"></div>
+
+<!-- REELS -->
+<section id="work" style="padding-bottom:90px">
+  <div class="wrap reels-head">
+    <div>
+      <div class="kicker rv-up">// straight off the feed</div>
+      <h2 class="wide rv-up">Recent work</h2>
+    </div>
+    <div class="arrows rv-up">
+      <button id="prev" aria-label="Scroll left">←</button>
+      <button id="next" aria-label="Scroll right">→</button>
+    </div>
+  </div>
+  <div class="strip" id="strip"></div>
+</section>
+
+<!-- STUDIO -->
+<section id="studio" class="studio">
+  <div class="wrap studio-grid">
+    <div class="studio-photos rv-up">
+      <div class="ph a"><img src="images/studio.jpg" alt="The chair at Options Studios under purple LED light" loading="lazy"></div>
+      <div class="ph b"><img src="images/shopfront.jpg" alt="Options Studios shopfront on Wokingham Road" loading="lazy"></div>
+      <div class="sign" aria-hidden="true">OPTIONS</div>
+    </div>
+    <div>
+      <div class="kicker rv-up">// the studio</div>
+      <h2 class="wide rv-up">Built from<br>scratch.</h2>
+      <p class="rv-up">Options is Ameen's own studio on Wokingham Road. He filmed the whole build for his Instagram, episode by episode, from bare walls to the finished space.</p>
+      <p class="rv-up">Expect a proper chat about what you want, honest advice on what suits your hair, and no rushing.</p>
+      <a class="btn btn-ghost rv-up" href="https://www.instagram.com/ameenkharkowa/" target="_blank" rel="noopener">Watch the build on Instagram <span class="arrow">→</span></a>
+      <div class="facts rv-up">
+        <div><b>245</b><span>5-star reviews</span></div>
+        <div><b>5</b><span>days a week</span></div>
+        <div><b>19:30</b><span>late Thu & Fri</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
   <div class="wrap">
-    <div class="head reveal">
-      <div class="label tan">Reviews</div>
-      <h2 class="display">245 five-star reviews</h2>
-      <p>Every single review is five stars. Here's what clients say.</p>
-    </div>
-    <div class="reviews">
-      <div class="review reveal" style="--d:0s">
-        <div class="stars">★★★★★</div>
-        <q>Top quality service from start to finish. Ameen really knows what he’s doing, takes his time and pays attention to every detail.</q>
-        <div class="who">Haiderali H. · Google</div>
-      </div>
-      <div class="review reveal" style="--d:.12s">
-        <div class="stars">★★★★★</div>
-        <q>This gentleman not only can cut hair but can keep a great conversation. Would recommend 100%.</q>
-        <div class="who">Riu F. · Google</div>
-      </div>
-      <div class="review reveal" style="--d:.24s">
-        <div class="stars">★★★★★</div>
-        <q>Always a 10/10 experience.</q>
-        <div class="who">Fin N.</div>
-      </div>
-    </div>
+    <div class="kicker rv-up">// what clients say</div>
+    <div class="big-stars rv-up" style="margin-top:18px">★★★★★</div>
+    <div class="rv" id="rv"><div><q id="rvText"></q><div class="who" id="rvWho"></div></div></div>
+    <div class="pips" id="pips"></div>
+    <div class="rv-meta">5.0 average · 245 reviews · every single one five stars</div>
   </div>
 </section>
 
-<section id="visit">
+<!-- VISIT -->
+<section id="visit" class="visit">
   <div class="wrap visit-grid">
-    <div class="frame visit-photo reveal left">
-      <img src="images/shopfront.jpg" alt="The Options Studios shopfront on Wokingham Road at night" loading="lazy">
-      <span class="tag">Options Studios</span>
-    </div>
-    <div class="info reveal right">
-      <div class="label tan">Visit the studio</div>
-      <h2 class="display">Find us in Reading</h2>
-      <div class="status" id="openNow"><span class="pulse"></span><span>Checking hours…</span></div>
-      <ul class="contact-list">
-        <li><a href="https://www.google.com/maps/dir/?api=1&destination=6-8+Wokingham+Road,+Reading+RG6+1JG" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><strong>6-8 Wokingham Road, Reading RG6 1JG</strong><small>Get directions · parking round the back</small></span></a></li>
-        <li><a href="tel:+447402474007"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><strong>07402 474007</strong><small>Call or text Ameen</small></span></a></li>
-        <li><a href="https://www.instagram.com/ameenkharkowa/" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-ig"/></svg></span><span><strong>@ameenkharkowa</strong><small>Latest cuts &amp; cancellations</small></span></a></li>
-        <li><a href="mailto:ameen.kharkowa@gmail.com"><span class="ic"><svg><use href="#i-mail"/></svg></span><span><strong>ameen.kharkowa@gmail.com</strong><small>Email</small></span></a></li>
-      </ul>
-      <ul class="hours" id="hours">
-        <li data-day="1"><span>Monday</span><span class="closed">Closed</span></li>
+    <div>
+      <div class="kicker rv-up">// come through</div>
+      <h2 class="wide rv-up">Find the shop</h2>
+      <div class="lines rv-up">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=6-8+Wokingham+Road,+Reading+RG6+1JG" target="_blank" rel="noopener"><span class="k">Address</span><span class="v">6-8 Wokingham Road, Reading RG6 1JG</span><span class="x">↗</span></a>
+        <a href="tel:+447402474007"><span class="k">Phone</span><span class="v">07402 474007</span><span class="x">↗</span></a>
+        <a href="https://www.instagram.com/ameenkharkowa/" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@ameenkharkowa</span><span class="x">↗</span></a>
+        <a href="https://www.instagram.com/channel/AbYFKWlZkIX4fnaz/" target="_blank" rel="noopener"><span class="k">Last-minute</span><span class="v">Cancellations &amp; updates channel</span><span class="x">↗</span></a>
+      </div>
+      <ul class="hours rv-up" id="hours">
+        <li data-day="1"><span>Monday</span><span class="off">Closed</span></li>
         <li data-day="2"><span>Tuesday</span><span>13:00 – 19:00</span></li>
         <li data-day="3"><span>Wednesday</span><span>10:00 – 18:00</span></li>
         <li data-day="4"><span>Thursday</span><span>10:00 – 19:30</span></li>
         <li data-day="5"><span>Friday</span><span>10:00 – 19:30</span></li>
         <li data-day="6"><span>Saturday</span><span>09:30 – 17:00</span></li>
-        <li data-day="0"><span>Sunday</span><span class="closed">Closed</span></li>
+        <li data-day="0"><span>Sunday</span><span class="off">Closed</span></li>
       </ul>
-      <div class="policy"><b>Good to know</b>Please bring cash where possible. There's a 15-minute grace period for late arrivals; after that the appointment is cancelled.</div>
+      <div class="notes rv-up">
+        <span>Parking is round the back of the shop.</span>
+        <span>Running late? There's a 15 minute grace period.</span>
+        <span>Cash is preferred where possible.</span>
+      </div>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="map reveal">
-      <iframe loading="lazy" title="Map showing Options Studios, 6-8 Wokingham Road, Reading" src="https://maps.google.com/maps?q=6-8%20Wokingham%20Road%2C%20Reading%20RG6%201JG&z=16&output=embed"></iframe>
-    </div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="cta-bg" id="ctaBg"></div>
-  <div class="wrap reveal">
-    <div class="label" style="color:var(--tan-2)">Ready when you are</div>
-    <h2 class="display">Book your next cut</h2>
-    <div class="ctas">
-      <a class="btn btn-tan" href="https://options.setmore.com/" target="_blank" rel="noopener">Book online</a>
-      <a class="btn btn-line" href="tel:+447402474007">Call 07402 474007</a>
+    <div class="map rv-up">
+      <iframe loading="lazy" title="Map showing Options Studios on Wokingham Road, Reading" src="https://maps.google.com/maps?q=6-8%20Wokingham%20Road%2C%20Reading%20RG6%201JG&z=16&output=embed"></iframe>
+      <div class="pin-note"><b>Options Studios</b>Look for the black shopfront with the white OPTIONS sign.</div>
     </div>
   </div>
 </section>
@@ -546,139 +566,213 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="foot-brand">Ameen</div>
-        <p>Barber at Options Studios, Reading. Rated 5.0 from 245 reviews.</p>
-        <a class="ig-btn" href="https://www.instagram.com/ameenkharkowa/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg>Follow @ameenkharkowa</a>
-      </div>
-      <div>
-        <h4>Location</h4>
-        <div class="stack">
-          <a href="https://www.google.com/maps/dir/?api=1&destination=6-8+Wokingham+Road,+Reading+RG6+1JG" target="_blank" rel="noopener">Options Studios<br>6-8 Wokingham Road<br>Reading RG6 1JG</a>
-        </div>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <div class="stack">
-          <a href="tel:+447402474007">07402 474007</a>
-          <a href="mailto:ameen.kharkowa@gmail.com">Email Ameen</a>
-          <a href="https://www.instagram.com/ameenkharkowa/" target="_blank" rel="noopener">Instagram</a>
-        </div>
-      </div>
-      <div>
-        <h4>Hours</h4>
-        <div class="stack">
-          <span>Tue 13:00 – 19:00</span>
-          <span>Wed 10:00 – 18:00</span>
-          <span>Thu–Fri 10:00 – 19:30</span>
-          <span>Sat 09:30 – 17:00</span>
-          <span>Sun–Mon closed</span>
-        </div>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span id="year"></span> Ameen · Options Studios, Reading</span>
-      <a href="https://options.setmore.com/" target="_blank" rel="noopener">Book online →</a>
+    <div class="kicker">// ready?</div>
+    <a class="book-big" href="https://options.setmore.com/" target="_blank" rel="noopener">Book in <span>→</span></a>
+    <div class="foot">
+      <span>© <span id="yr"></span> Ameen · Options Studios, Reading</span>
+      <span><a href="tel:+447402474007">07402 474007</a> · <a href="https://www.instagram.com/ameenkharkowa/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:ameen.kharkowa@gmail.com">Email</a></span>
     </div>
   </div>
 </footer>
 
-<div class="mobile-bar" id="mobileBar">
-  <a class="btn btn-line" style="background:var(--cream);color:var(--green)" href="tel:+447402474007">Call</a>
-  <a class="btn btn-green" href="https://options.setmore.com/" target="_blank" rel="noopener">Book now</a>
+<div class="mbar" id="mbar">
+  <a class="btn btn-ghost" href="tel:+447402474007">Call</a>
+  <a class="btn btn-violet" href="https://options.setmore.com/" target="_blank" rel="noopener">Book a cut →</a>
 </div>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Haircut photo">
-  <button class="lb-btn lb-close" aria-label="Close">×</button>
-  <button class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
-  <img alt="">
-  <button class="lb-btn lb-next" aria-label="Next photo">›</button>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="playIco" viewBox="0 0 24 24"><path fill="#fff" d="M4 2.5h16a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 20V4A1.5 1.5 0 0 1 4 2.5Zm0 1.5v16h16V4Zm6 4 6 4-6 4Z"/></symbol>
+</svg>
 
 <script>
 (() => {
+  const $ = s => document.querySelector(s);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const IG = id => `https://www.instagram.com/p/${id}/`;
 
-  // Scroll reveal
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  /* ---------- Reveal on scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .15, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".rv-up, #printer").forEach(el => io.observe(el));
 
-  // Count-up numbers
-  const counters = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target, end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
-      counters.unobserve(el);
-      if (reduce) { el.textContent = end.toFixed(dec); return; }
-      const t0 = performance.now(), dur = 1600;
-      const tick = now => {
-        const p = Math.min((now - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = (end * eased).toFixed(dec);
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
+  /* ---------- Hero reel fan-out ---------- */
+  setTimeout(() => $("#stack").classList.add("fanned"), reduce ? 0 : 500);
+
+  /* ---------- Header + barber pole progress + mobile bar ---------- */
+  const hdr = $("#hdr"), pole = $("#poleFill"), mbar = $("#mbar");
+  let lastY = 0;
+  addEventListener("scroll", () => {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    hdr.classList.toggle("solid", y > 30);
+    hdr.classList.toggle("hide", y > 500 && y > lastY);
+    pole.style.height = (y / max * 100) + "%";
+    mbar.classList.toggle("show", y > 600);
+    lastY = y;
+  }, { passive: true });
+
+  /* ---------- Cut picker ---------- */
+  const STYLES = [
+    { name: "Burst fade", imgs: ["cut-7", "cut-13", "cut-3"], ig: "DYVKPF0RP1-", quote: "The U",
+      ask: "A low burst fade curving round the ear, with the length left at the back. Works with a mullet or a textured top.", weeks: "2–3" },
+    { name: "Taper", imgs: ["cut-8", "cut-11", "cut-2"], ig: "DXUtaU0iEdO", quote: "POV: flawless back taper",
+      ask: "A low or mid taper at the sides and neckline that blends into your natural length on top. Grows out clean.", weeks: "3–4" },
+    { name: "Mullet", imgs: ["cut-12", "cut-5"], ig: "DT8dEGQiCeQ", quote: "12 guard tapered mullet",
+      ask: "Tapered sides, length kept at the back and texture through the top. Say if you want it subtle or full send.", weeks: "4–5" },
+    { name: "Curly hair", imgs: ["cut-9", "cut-14", "cut-4"], ig: "DYKtlv0IWCC", quote: "He's never had a barber who can cut curly hair well",
+      ask: "Shape the curls without thinning them out, with a taper or burst on the sides. Finished with curl cream.", weeks: "3–4" },
+    { name: "Textured flow", imgs: ["cut-10", "cut-1"], ig: "DXwQg1iI3iI", quote: "Textured flow got my client summer ready",
+      ask: "Scissor work on top for movement, a soft taper underneath and a matte clay to finish.", weeks: "4–6" },
+    { name: "Skin fade", imgs: ["cut-6"], ig: "DZrrJdvADhk", quote: "Proper hair transformation",
+      ask: "Faded right down to the skin with a sharp line-up, and the beard blended into the fade.", weeks: "2" }
+  ];
+  const list = $("#styles"), photo = $("#photo"), thumbs = $("#thumbs");
+  STYLES.forEach((s, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<button type="button" aria-pressed="false"><span class="n">0${i + 1}</span><span class="t">${s.name}</span><span class="go">→</span></button>`;
+    li.querySelector("button").addEventListener("click", () => {
+      pick(i);
+      if (innerWidth < 1000) document.querySelector(".viewer").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     });
-  }, { threshold: 0.6 });
-  document.querySelectorAll("[data-count]").forEach(el => counters.observe(el));
-
-  // Header shrink, mobile bar, parallax
-  const header = document.getElementById("siteHeader");
-  const bar = document.getElementById("mobileBar");
-  const ctaBg = document.getElementById("ctaBg");
-  const onScroll = () => {
-    const y = scrollY;
-    header.classList.toggle("scrolled", y > 40);
-    bar.classList.toggle("show", y > 500);
-    if (!reduce && ctaBg) {
-      const r = ctaBg.parentElement.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < innerHeight) ctaBg.style.transform = `translateY(${(r.top - innerHeight / 2) * -0.15}px)`;
-    }
-  };
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  // Lightbox
-  const imgs = [...document.querySelectorAll("#gallery img")];
-  const lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img");
-  let idx = 0;
-  const show = i => { idx = (i + imgs.length) % imgs.length; lbImg.src = imgs[idx].src; lbImg.alt = imgs[idx].alt; };
-  imgs.forEach((img, i) => img.parentElement.addEventListener("click", () => { show(i); lb.classList.add("open"); }));
-  const close = () => lb.classList.remove("open");
-  lb.querySelector(".lb-close").onclick = close;
-  lb.querySelector(".lb-prev").onclick = e => { e.stopPropagation(); show(idx - 1); };
-  lb.querySelector(".lb-next").onclick = e => { e.stopPropagation(); show(idx + 1); };
-  lb.addEventListener("click", e => { if (e.target === lb) close(); });
-  addEventListener("keydown", e => {
-    if (!lb.classList.contains("open")) return;
-    if (e.key === "Escape") close();
-    if (e.key === "ArrowRight") show(idx + 1);
-    if (e.key === "ArrowLeft") show(idx - 1);
+    list.appendChild(li);
   });
-
-  // Opening hours (UK time)
-  const HOURS = { 0: null, 1: null, 2: [780, 1140], 3: [600, 1080], 4: [600, 1170], 5: [600, 1170], 6: [570, 1020] };
-  const NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  const fmt = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
-  const uk = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/London" }));
-  const day = uk.getDay(), now = uk.getHours() * 60 + uk.getMinutes();
-  document.querySelector(`#hours li[data-day="${day}"]`)?.classList.add("today");
-  const status = document.getElementById("openNow"), today = HOURS[day];
-  if (today && now >= today[0] && now < today[1]) {
-    status.innerHTML = `<span class="pulse"></span><span>Open now · until ${fmt(today[1])}</span>`;
-  } else {
-    let next = "";
-    for (let i = 0; i < 8; i++) {
-      const d = (day + i) % 7, h = HOURS[d];
-      if (!h || (i === 0 && now >= h[0])) continue;
-      next = i === 0 ? `today at ${fmt(h[0])}` : i === 1 ? `tomorrow at ${fmt(h[0])}` : `${NAMES[d]} at ${fmt(h[0])}`;
-      break;
-    }
-    status.innerHTML = `<span class="pulse closed"></span><span>Closed · opens ${next}</span>`;
+  // preload all picker images into the photo frame
+  const imgEls = {};
+  [...new Set(STYLES.flatMap(s => s.imgs))].forEach(n => {
+    const im = new Image(); im.src = `images/${n}.jpg`; im.alt = ""; im.loading = "lazy";
+    photo.insertBefore(im, thumbs); imgEls[n] = im;
+  });
+  const showImg = n => { Object.values(imgEls).forEach(im => im.classList.toggle("on", im === imgEls[n])); thumbs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.n === n)); };
+  let current = -1;
+  function pick(i) {
+    if (i === current) return;
+    current = i;
+    const s = STYLES[i];
+    list.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+    imgEls[s.imgs[0]].alt = s.name;
+    thumbs.innerHTML = s.imgs.length > 1 ? s.imgs.map(n => `<button type="button" data-n="${n}" aria-label="Show another ${s.name.toLowerCase()} photo"><img src="images/${n}.jpg" alt=""></button>`).join("") : "";
+    thumbs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => showImg(b.dataset.n)));
+    showImg(s.imgs[0]);
+    const cards = ["#quoteCard", "#askCard", "#upCard"].map($);
+    cards.forEach(c => c.classList.add("out"));
+    setTimeout(() => {
+      $("#quote").innerHTML = `“${s.quote}”<br><a href="${IG(s.ig)}" target="_blank" rel="noopener">@ameenkharkowa · see the post ↗</a>`;
+      $("#ask").textContent = s.ask;
+      $("#weeks").textContent = s.weeks;
+      cards.forEach(c => c.classList.remove("out"));
+    }, reduce ? 0 : 220);
   }
-  document.getElementById("year").textContent = new Date().getFullYear();
+  pick(0);
+
+  /* ---------- Guard guide ---------- */
+  const GUARDS = [
+    { g: "½", mm: 1.5, inch: "1/16", d: "Barely there. Used at the very bottom of a fade." },
+    { g: "1", mm: 3, inch: "1/8", d: "Very short. You'll see the scalp through it." },
+    { g: "1½", mm: 4.5, inch: "3/16", d: "The in-between step barbers use to blend a fade." },
+    { g: "2", mm: 6, inch: "1/4", d: "Classic short back and sides." },
+    { g: "3", mm: 10, inch: "3/8", d: "Short, but still covers the scalp. A safe first choice." },
+    { g: "4", mm: 13, inch: "1/2", d: "Soft and short. Easy to live with between cuts." },
+    { g: "5", mm: 16, inch: "5/8", d: "Short all over but with some fullness." },
+    { g: "6", mm: 19, inch: "3/4", d: "A buzz with body. His “6 buzz cut, mid taper, textured top” sits here." },
+    { g: "7", mm: 22, inch: "7/8", d: "Longer buzz. Texture starts to show." },
+    { g: "8", mm: 25, inch: "1", d: "Longest standard guard. Think his “8 guard buzzcut x taper”." }
+  ];
+  const range = $("#gRange"), strands = $("#strands"), ruler = $("#ruler"), ticks = $("#gTicks");
+  const N = innerWidth < 640 ? 34 : 54, MAXMM = 26;
+  const seeds = Array.from({ length: N }, () => 0.86 + Math.random() * 0.22);
+  strands.innerHTML = seeds.map(() => "<i></i>").join("");
+  [0, 5, 10, 15, 20, 25].forEach(mm => { const s = document.createElement("span"); s.style.bottom = (mm / MAXMM * 100) + "%"; s.textContent = mm + "mm"; ruler.appendChild(s); });
+  ticks.innerHTML = GUARDS.map((g, i) => `<button type="button" data-i="${i}">#${g.g}</button>`).join("");
+  ticks.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { range.value = b.dataset.i; setGuard(); }));
+  function setGuard() {
+    const i = +range.value, g = GUARDS[i];
+    $("#gNum").textContent = g.g;
+    $("#gMm").textContent = `${g.mm} mm · ${g.inch}"`;
+    $("#gDesc").textContent = g.d;
+    range.style.setProperty("--p", (i / 9 * 100) + "%");
+    const h = strands.clientHeight - 16;
+    strands.querySelectorAll("i").forEach((el, k) => { el.style.height = Math.max(3, g.mm / MAXMM * h * seeds[k]) + "px"; });
+    ticks.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
+  }
+  range.addEventListener("input", setGuard);
+  setGuard(); addEventListener("resize", setGuard);
+
+  /* ---------- Reels strip ---------- */
+  const REELS = [
+    ["cut-1", "DgVRUnnxR46", "Got him date ready"],
+    ["cut-13", "DXo1YSJiJcT", "Ready to meet the in laws 😅"],
+    ["cut-9", "DYKtlv0IWCC", "Never had a barber who can cut curly hair well"],
+    ["cut-12", "DT8dEGQiCeQ", "12 guard tapered mullet"],
+    ["cut-2", "Dft6il7xEE9", "His first haircut in 2 years!"],
+    ["cut-7", "DYVKPF0RP1-", "The U"],
+    ["cut-8", "DXUtaU0iEdO", "POV: flawless back taper"],
+    ["cut-10", "DXwQg1iI3iI", "Textured flow got my client summer ready"],
+    ["cut-5", "DcMPj1aRjHZ", "Highlights x mullet"],
+    ["cut-6", "DZrrJdvADhk", "Proper hair transformation"],
+    ["cut-11", "Df16t77RAhq", "Back tapers"],
+    ["cut-14", "DY2NNmAo_xx", "General procedure"],
+    ["cut-3", "DgFxxztRpQG", "Low burst fade x textured mullet"],
+    ["cut-4", "DdjcJPGgPGY", "Some of my favourite recent haircuts"]
+  ];
+  const strip = $("#strip");
+  strip.innerHTML = REELS.map(([img, id, cap]) => `
+    <a class="reel" href="${IG(id)}" target="_blank" rel="noopener" draggable="false">
+      <img src="images/${img}.jpg" alt="${cap.replace(/"/g, "")}" loading="lazy">
+      <div class="top"><span class="avatar">A</span>ameenkharkowa</div>
+      <svg class="play"><use href="#playIco"/></svg>
+      <div class="cap">${cap}<span class="mono">Watch on Instagram ↗</span></div>
+    </a>`).join("");
+  const step = () => strip.querySelector(".reel").offsetWidth + 16;
+  $("#prev").onclick = () => strip.scrollBy({ left: -step() * 2, behavior: "smooth" });
+  $("#next").onclick = () => strip.scrollBy({ left: step() * 2, behavior: "smooth" });
+  // drag to scroll on desktop
+  let down = false, sx = 0, sl = 0, moved = false;
+  strip.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = strip.scrollLeft; });
+  addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; strip.classList.add("drag"); } strip.scrollLeft = sl - dx; });
+  addEventListener("pointerup", () => { down = false; strip.classList.remove("drag"); });
+  strip.addEventListener("click", e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+
+  /* ---------- Reviews ---------- */
+  const REVIEWS = [
+    ["Top quality service from start to finish. Ameen really knows what he’s doing, takes his time and pays attention to every detail.", "Haiderali H. · Google"],
+    ["This gentleman not only can cut hair but can keep a great conversation. Would recommend 100%.", "Riu F. · Google"],
+    ["Always a 10/10 experience.", "Fin N."],
+    ["Top barber.", "Yousif A. · Google"]
+  ];
+  const rv = $("#rv"), pips = $("#pips");
+  pips.innerHTML = REVIEWS.map((_, i) => `<button type="button" aria-label="Review ${i + 1}"></button>`).join("");
+  let ri = -1, timer;
+  function showReview(i) {
+    ri = (i + REVIEWS.length) % REVIEWS.length;
+    rv.classList.add("out");
+    setTimeout(() => {
+      $("#rvText").textContent = REVIEWS[ri][0];
+      $("#rvWho").textContent = REVIEWS[ri][1];
+      rv.classList.remove("out");
+      pips.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === ri));
+    }, ri === 0 && !$("#rvText").textContent ? 0 : 400);
+    clearInterval(timer);
+    if (!reduce) timer = setInterval(() => showReview(ri + 1), 6500);
+  }
+  pips.querySelectorAll("button").forEach((b, k) => b.addEventListener("click", () => showReview(k)));
+  showReview(0);
+
+  /* ---------- Opening hours (UK time) ---------- */
+  const H = { 0: null, 1: null, 2: [780, 1140], 3: [600, 1080], 4: [600, 1170], 5: [600, 1170], 6: [570, 1020] };
+  const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const t = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  const uk = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/London" }));
+  const d = uk.getDay(), now = uk.getHours() * 60 + uk.getMinutes();
+  document.querySelector(`#hours li[data-day="${d}"]`)?.classList.add("today");
+  const st = $("#status");
+  if (H[d] && now >= H[d][0] && now < H[d][1]) {
+    st.innerHTML = `<span class="dot"></span><span>Open now · till ${t(H[d][1])}</span>`;
+  } else {
+    let nx = "";
+    for (let i = 0; i < 8; i++) { const k = (d + i) % 7; if (!H[k] || (i === 0 && now >= H[k][0])) continue; nx = i === 0 ? `today ${t(H[k][0])}` : i === 1 ? `tomorrow ${t(H[k][0])}` : `${DAYS[k]} ${t(H[k][0])}`; break; }
+    st.innerHTML = `<span class="dot off"></span><span>Closed · opens ${nx}</span>`;
+  }
+  $("#yr").textContent = new Date().getFullYear();
 })();
 </script>
 </body>
