@@ -9,7 +9,7 @@
 <meta name="description" content="Ameen, barber at Options Studios, 6-8 Wokingham Road, Reading. Burst fades, tapers, mullets and curly hair. 5.0 from 245 reviews.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0d0d0f;
@@ -36,24 +36,20 @@
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
   .wide { font-stretch: 125%; font-weight: 850; text-transform: uppercase; line-height: .92; letter-spacing: -.01em; }
-  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-  .kicker { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--violet-2); letter-spacing: .04em; }
+  .mono {  }
 
   .btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; transition: transform .25s var(--ease), box-shadow .25s, background .25s, color .25s; }
   .btn:hover { transform: translateY(-2px); }
-  .btn-violet { background: var(--violet); color: #0b0613; box-shadow: 0 0 0 0 var(--glow); }
-  .btn-violet:hover { box-shadow: 0 10px 40px var(--glow); }
+  .btn-violet { background: var(--violet); color: #0b0613; }
+  .btn-violet:hover { background: var(--violet-2); }
   .btn-ghost { border: 1.5px solid var(--line); }
   .btn-ghost:hover { border-color: var(--text); }
   .btn .arrow { transition: transform .25s var(--ease); }
   .btn:hover .arrow { transform: translateX(4px); }
 
   /* Barber pole */
-  .pole { background: repeating-linear-gradient(-45deg, var(--violet) 0 8px, #fff 8px 16px, var(--ink) 16px 24px, #fff 24px 32px); background-size: 45.25px 45.25px; animation: pole 1.4s linear infinite; }
+  .pole { background: repeating-linear-gradient(-45deg, var(--violet) 0 8px, #fff 8px 16px, var(--ink) 16px 24px, #fff 24px 32px); background-size: 45.25px 45.25px; }
   @keyframes pole { to { background-position: 0 45.25px; } }
-  .progress { position: fixed; top: 0; right: 0; width: 8px; height: 100vh; z-index: 70; background: rgba(255,255,255,.04); }
-  .progress .pole { position: absolute; left: 0; right: 0; top: 0; height: 0; border-radius: 0 0 4px 4px; }
-
   /* Header */
   header.site { position: fixed; inset: 0 0 auto 0; z-index: 60; transition: background .3s, border-color .3s, transform .35s var(--ease); border-bottom: 1px solid transparent; }
   header.site.solid { background: rgba(13,13,15,.86); backdrop-filter: blur(12px); border-color: var(--line); }
@@ -62,7 +58,7 @@
   .logo { display: flex; align-items: center; gap: 12px; }
   .logo .mini-pole { width: 12px; height: 38px; border-radius: 6px; border: 2px solid #fff; }
   .logo b { display: block; font-stretch: 125%; font-weight: 900; font-size: 22px; letter-spacing: .08em; line-height: 1; }
-  .logo small { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .logo small { display: block;  font-size: 11px; color: var(--muted); margin-top: 4px; }
   nav.main { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 600; }
   nav.main a:not(.btn) { color: var(--muted); transition: color .2s; }
   nav.main a:not(.btn):hover { color: var(--text); }
@@ -70,19 +66,14 @@
 
   /* Hero */
   .hero { position: relative; min-height: 100vh; padding: 130px 0 70px; display: flex; align-items: center; overflow: hidden; }
-  .hero::before { content: ""; position: absolute; width: 760px; height: 760px; right: -180px; top: 50%; transform: translateY(-50%); background: radial-gradient(circle, var(--glow), transparent 65%); filter: blur(20px); animation: led 6s ease-in-out infinite; pointer-events: none; }
-  @keyframes led { 50% { opacity: .55; transform: translateY(-50%) scale(1.08); } }
   .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: center; position: relative; }
-  .status { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; position: relative; flex: none; }
-  .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 1.8s ease-out infinite; }
   .dot.off { background: #f87171; }
-  @keyframes ping { to { transform: scale(3); opacity: 0; } }
   .hero h1 { font-size: clamp(44px, 6.2vw, 96px); margin: 24px 0 24px; }
   .hero h1 .row { display: block; overflow: hidden; padding-bottom: .04em; }
-  .hero h1 .row > span { display: inline-block; transform: translateY(110%); animation: up 1s var(--ease) forwards; }
-  .hero h1 .row:nth-child(2) > span { animation-delay: .12s; }
-  .hero h1 .row:nth-child(3) > span { animation-delay: .24s; color: var(--violet); }
+  .hero h1 { opacity: 0; animation: fade .9s var(--ease) .1s forwards; }
+  .hero h1 .row:nth-child(3) > span { color: var(--violet); }
   @keyframes up { to { transform: none; } }
   .hero p.lead { font-size: 19px; color: #c9c7c1; max-width: 33ch; margin-bottom: 34px; }
   .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -94,25 +85,14 @@
   .in-3 { opacity: 0; animation: fade .9s var(--ease) .75s forwards; }
   @keyframes fade { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-  /* Reel stack */
-  .stack { position: relative; height: 600px; }
+  .hero-photo { display: block; justify-self: end; width: min(100%, 420px); aspect-ratio: 4/5; border-radius: 14px; overflow: hidden; background: var(--panel); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+
+  /* Photo cards */
   .reel { position: absolute; top: 50%; left: 50%; width: 270px; aspect-ratio: 9/16; border-radius: 18px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 70px rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.08); transform: translate(-50%,-50%); transition: transform 1.1s var(--ease); }
   .reel img { width: 100%; height: 100%; object-fit: cover; }
-  .reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0, transparent 22%, transparent 55%, rgba(0,0,0,.85) 100%); }
-  .reel .top, .reel .cap { position: absolute; left: 14px; right: 14px; z-index: 2; }
-  .reel .top { top: 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
-  .avatar { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 900; background: var(--violet); color: #0b0613; box-shadow: 0 0 0 2px #fff; }
-  .reel .cap { bottom: 14px; font-size: 14px; font-weight: 600; line-height: 1.35; }
-  .reel .cap .mono { display: block; font-size: 11px; color: rgba(255,255,255,.65); font-weight: 400; margin-top: 4px; }
-  .stack.fanned .reel:nth-child(1) { transform: translate(-108%, -47%) rotate(-9deg); }
-  .stack.fanned .reel:nth-child(2) { transform: translate(-50%, -53%) rotate(0deg); z-index: 3; }
-  .stack.fanned .reel:nth-child(3) { transform: translate(8%, -45%) rotate(8deg); }
-  .stack.fanned:hover .reel:nth-child(1) { transform: translate(-118%, -47%) rotate(-12deg); }
-  .stack.fanned:hover .reel:nth-child(3) { transform: translate(18%, -45%) rotate(11deg); }
-
-  /* Pole band */
-  .band { height: 20px; border-block: 2px solid #fff; }
-
+  .reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0, transparent 60%, rgba(0,0,0,.85) 100%); }
+  .reel .cap { position: absolute; left: 14px; right: 14px; z-index: 2; bottom: 14px; font-size: 14px; font-weight: 600; line-height: 1.35; }
   section { position: relative; padding: 120px 0; }
   .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; }
   .sec-head h2 { font-size: clamp(38px, 4.8vw, 68px); margin-top: 14px; }
@@ -122,7 +102,7 @@
   .picker { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
   .styles { list-style: none; border-top: 1px solid var(--line); }
   .styles button { width: 100%; display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 10px; text-align: left; padding: 20px 4px; border-bottom: 1px solid var(--line); position: relative; transition: padding .35s var(--ease), color .3s; color: var(--muted); }
-  .styles button .n { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+  .styles button .n {  font-size: 13px; }
   .styles button .t { font-stretch: 125%; font-weight: 800; font-size: clamp(22px, 2.6vw, 32px); text-transform: uppercase; line-height: 1; }
   .styles button .go { opacity: 0; transform: translateX(-8px); transition: .3s var(--ease); color: var(--violet); font-size: 22px; }
   .styles button:hover { color: var(--text); padding-left: 12px; }
@@ -139,63 +119,27 @@
   .thumbs button img { width: 100%; height: 100%; object-fit: cover; }
   .thumbs button.on { border-color: var(--violet); transform: translateY(-3px); }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
-  .card h4 { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+  .card h4 {  font-weight: 500; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
   .card p { font-size: 16px; }
   .card + .card { margin-top: 0; }
   .spec { display: grid; gap: 22px; }
   .quote { font-size: 20px; font-weight: 700; line-height: 1.3; }
-  .quote a { display: inline-flex; gap: 6px; margin-top: 10px; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 400; color: var(--violet-2); }
+  .quote a { display: inline-flex; gap: 6px; margin-top: 10px;  font-size: 12px; font-weight: 400; color: var(--violet-2); }
   .upkeep { display: flex; align-items: baseline; gap: 8px; }
   .upkeep b { font-stretch: 125%; font-size: 34px; font-weight: 900; color: var(--violet); line-height: 1; }
   .swap { transition: opacity .3s; }
   .swap.out { opacity: 0; }
 
-  /* Guard guide */
-  .guards { background: var(--concrete); color: var(--ink); overflow: hidden; }
-  .guards::before { content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none; background: radial-gradient(1200px 400px at 20% 10%, rgba(255,255,255,.6), transparent 60%), radial-gradient(800px 500px at 90% 90%, rgba(0,0,0,.08), transparent 60%); }
-  .guards .wrap { position: relative; }
-  .guards .kicker { color: #5a3aa8; }
-  .guards .sec-head p { color: #4a4946; }
-  .gauge { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
-  .readout .num { font-stretch: 125%; font-weight: 900; font-size: clamp(120px, 18vw, 230px); line-height: .8; letter-spacing: -.04em; }
-  .readout .num sup { font-size: .28em; vertical-align: top; margin-left: 6px; letter-spacing: 0; }
-  .readout .mm { font-family: "IBM Plex Mono", monospace; font-size: 20px; margin: 18px 0 14px; }
-  .readout .desc { font-size: 20px; max-width: 30ch; min-height: 3.2em; }
-  .slider { margin-top: 32px; }
-  .slider input { width: 100%; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) var(--p, 0%), rgba(0,0,0,.15) var(--p, 0%)); outline: none; }
-  .slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--violet); border: 4px solid var(--ink); cursor: grab; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
-  .slider input::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--violet); border: 4px solid var(--ink); cursor: grab; }
-  .ticks { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: #55534e; margin-top: 10px; }
-  .ticks button { padding: 4px; color: inherit; }
-  .ticks button.on { color: var(--ink); font-weight: 600; }
-  .scalp { position: relative; height: 300px; background: var(--paper); border-radius: 18px; padding: 24px 24px 0 64px; display: flex; align-items: flex-end; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); overflow: hidden; }
-  .ruler { position: absolute; left: 16px; top: 24px; bottom: 40px; width: 36px; font-family: "IBM Plex Mono", monospace; font-size: 10px; color: #8a877f; }
-  .ruler span { position: absolute; left: 0; right: 0; border-top: 1px solid #c9c5bb; padding-top: 1px; }
-  .strands { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; gap: 3px; padding-bottom: 16px; }
-  .strands i { flex: 1; background: linear-gradient(180deg, #2b2420, #0f0c0a); border-radius: 3px 3px 0 0; transform-origin: bottom; transition: height .55s var(--ease); }
-  .skin { position: absolute; left: 64px; right: 24px; bottom: 0; height: 16px; background: #d9a98b; border-radius: 6px 6px 0 0; }
-  .gauge-note { margin-top: 20px; font-size: 14px; color: #55534e; }
-
   /* Prices: receipt */
   .prices-grid { display: grid; grid-template-columns: 1fr 460px; gap: 70px; align-items: center; }
   .prices-copy h2 { font-size: clamp(38px, 4.8vw, 68px); margin: 14px 0 24px; }
   .prices-copy p { color: var(--muted); font-size: 18px; max-width: 40ch; margin-bottom: 16px; }
-  .printer { position: relative; }
-  .printer .slot { height: 14px; border-radius: 8px; background: #000; box-shadow: inset 0 3px 6px rgba(255,255,255,.08), 0 0 0 1px var(--line); margin: 0 -14px; position: relative; z-index: 2; }
-  .receipt { background: var(--paper); color: var(--ink); font-family: "IBM Plex Mono", monospace; font-size: 14px; padding: 34px 30px 40px; margin-top: -6px; transform: rotate(-1.2deg); transform-origin: top center;
-    -webkit-mask: radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0 / 18px 100% repeat-x; mask: radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0 / 18px 100% repeat-x;
-    clip-path: inset(0 0 100% 0); transition: clip-path 1.8s steps(18, end); box-shadow: 0 30px 60px rgba(0,0,0,.4); }
-  .printer.in .receipt { clip-path: inset(0 0 -20px 0); }
-  .receipt .c { text-align: center; }
-  .receipt .shop { font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 900; font-size: 26px; letter-spacing: .12em; }
-  .receipt .small { font-size: 12px; color: #5d5a53; }
-  .receipt hr { border: 0; border-top: 1.5px dashed #a8a397; margin: 18px 0; }
-  .receipt .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 7px 0; }
-  .receipt .row .d { grid-column: 1; font-size: 12px; color: #6b675e; }
-  .receipt .row strong { font-weight: 600; }
-  .receipt .row a { display: contents; }
-  .receipt .row:hover strong { color: #5a3aa8; }
-  .barcode { height: 54px; margin: 22px auto 8px; width: 82%; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px, var(--ink) 9px 12px, transparent 12px 13px, var(--ink) 13px 14px, transparent 14px 18px); }
+  .price-list { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 10px 28px 24px; }
+  .price-list .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .price-list .row strong { font-size: 17px; font-weight: 700; }
+  .price-list .row .p { font-stretch: 125%; font-weight: 900; font-size: 20px; color: var(--violet-2); }
+  .price-list .row .d {  font-size: 12px; color: var(--muted); }
+  .price-list .note { margin-top: 18px; font-size: 14px; color: var(--muted); }
 
   /* Reels strip */
   .reels-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
@@ -208,9 +152,8 @@
   .strip.drag { cursor: grabbing; scroll-snap-type: none; }
   .strip .reel { position: relative; top: auto; left: auto; transform: none; flex: 0 0 250px; scroll-snap-align: start; transition: transform .4s var(--ease), box-shadow .4s; box-shadow: none; }
   .strip .reel img { transition: transform .8s var(--ease); pointer-events: none; }
-  .strip .reel:hover { transform: translateY(-8px); box-shadow: 0 0 0 2px var(--violet), 0 20px 50px var(--glow); }
+  .strip .reel:hover { transform: translateY(-8px); }
   .strip .reel:hover img { transform: scale(1.05); }
-  .play { position: absolute; top: 12px; right: 12px; z-index: 2; width: 18px; height: 18px; }
 
   /* Studio */
   .studio { background: #0a0a0b; overflow: hidden; }
@@ -227,19 +170,19 @@
   .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: 34px; }
   .facts div { padding: 18px 14px 0 0; }
   .facts b { display: block; font-stretch: 125%; font-weight: 900; font-size: 30px; line-height: 1.05; }
-  .facts span { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); }
+  .facts span {  font-size: 12px; color: var(--muted); }
 
   /* Reviews */
   .reviews { text-align: center; }
   .reviews .big-stars { font-size: 26px; letter-spacing: 8px; color: var(--violet); }
   .rv { max-width: 900px; margin: 30px auto 26px; min-height: 230px; display: grid; place-items: center; }
   .rv q { font-stretch: 112%; font-weight: 700; font-size: clamp(26px, 3.6vw, 46px); line-height: 1.18; quotes: "“" "”"; transition: opacity .45s, transform .45s var(--ease); }
-  .rv .who { margin-top: 22px; font-family: "IBM Plex Mono", monospace; color: var(--muted); font-size: 14px; transition: opacity .45s; }
+  .rv .who { margin-top: 22px;  color: var(--muted); font-size: 14px; transition: opacity .45s; }
   .rv.out q, .rv.out .who { opacity: 0; transform: translateY(10px); }
   .pips { display: flex; justify-content: center; gap: 8px; }
   .pips button { width: 28px; height: 4px; border-radius: 2px; background: var(--line); transition: background .3s, width .3s; }
   .pips button.on { background: var(--violet); width: 46px; }
-  .rv-meta { margin-top: 30px; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); }
+  .rv-meta { margin-top: 30px;  font-size: 13px; color: var(--muted); }
 
   /* Visit */
   .visit { background: var(--panel); border-top: 1px solid var(--line); }
@@ -248,10 +191,10 @@
   .lines { display: grid; gap: 2px; margin-bottom: 30px; }
   .lines a { display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); transition: padding .3s var(--ease), color .2s; }
   .lines a:hover { padding-left: 10px; color: var(--violet-2); }
-  .lines .k { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+  .lines .k {  font-size: 12px; color: var(--muted); text-transform: uppercase; }
   .lines .v { font-size: 18px; font-weight: 600; }
   .lines .x { color: var(--muted); }
-  .hours { list-style: none; font-family: "IBM Plex Mono", monospace; font-size: 15px; }
+  .hours { list-style: none;  font-size: 15px; }
   .hours li { display: flex; justify-content: space-between; padding: 12px 16px; border-radius: 8px; }
   .hours li.today { background: var(--violet); color: #0b0613; font-weight: 600; }
   .hours .off { color: var(--muted); }
@@ -262,7 +205,7 @@
   .pin-note b { display: block; margin-bottom: 2px; }
   .notes { margin-top: 26px; display: grid; gap: 10px; font-size: 15px; color: #c2c0ba; }
   .notes span { display: flex; gap: 10px; }
-  .notes span::before { content: "✂"; color: var(--violet); }
+  .notes span::before { content: "–"; color: var(--muted); }
 
   /* Footer */
   footer { padding: 90px 0 40px; border-top: 1px solid var(--line); overflow: hidden; }
@@ -270,7 +213,7 @@
   .book-big span { display: inline-block; transition: transform .5s var(--ease); }
   .book-big:hover { color: var(--violet); }
   .book-big:hover span { transform: translateX(18px); }
-  .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 50px; padding-top: 26px; border-top: 1px solid var(--line); font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); }
+  .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 50px; padding-top: 26px; border-top: 1px solid var(--line);  font-size: 13px; color: var(--muted); }
   .foot a:hover { color: var(--text); }
 
   .mbar { display: none; }
@@ -279,99 +222,15 @@
   .rv-up { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
   .rv-up.in { opacity: 1; transform: none; }
 
-  /* ===== Extra motion & polish ===== */
-  /* Intro */
-  .loader { position: fixed; inset: 0; z-index: 300; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.76,0,.24,1); }
-  .loader.done { clip-path: inset(0 0 100% 0); }
-  .ld-pole { width: 22px; height: 96px; border-radius: 12px; border: 3px solid #fff; box-shadow: 0 0 40px var(--glow); }
-  .ld-word { font-stretch: 125%; font-weight: 900; font-size: clamp(34px, 6vw, 64px); letter-spacing: .34em; margin-right: -.34em; color: #fff; animation: neonOn 1.1s steps(1) forwards; opacity: .12; }
-  .ld-sub { font-size: 12px; color: var(--muted); letter-spacing: .2em; opacity: 0; animation: fade .6s ease .7s forwards; }
-  @keyframes neonOn { 0% { opacity: .12; } 20% { opacity: 1; text-shadow: 0 0 22px var(--violet); } 28% { opacity: .2; text-shadow: none; } 45% { opacity: 1; text-shadow: 0 0 22px var(--violet); } 52% { opacity: .35; } 60%, 100% { opacity: 1; text-shadow: 0 0 14px var(--violet), 0 0 40px var(--glow); } }
-  .pre .hero h1 .row > span, .pre .in-1, .pre .in-2, .pre .in-3 { animation-play-state: paused; }
-
-  /* Film grain */
-  body::after { content: ""; position: fixed; inset: -50%; z-index: 150; pointer-events: none; opacity: .07;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: grain 1s steps(6) infinite; }
-  @keyframes grain { 0% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-3%); } 60% { transform: translate(-2%,-1%); } 80% { transform: translate(3%,3%); } 100% { transform: translate(0,0); } }
-
-
-  /* Hero extras */
-  .hero::after { content: ""; position: absolute; width: 520px; height: 520px; left: -160px; bottom: -220px; background: radial-gradient(circle, rgba(164,107,255,.22), transparent 65%); filter: blur(30px); animation: drift 14s ease-in-out infinite alternate; pointer-events: none; }
-  @keyframes drift { to { transform: translate(260px, -140px) scale(1.2); } }
-  .hero h1 .row:nth-child(3) > span { animation: up 1s var(--ease) .24s forwards, neon 4.5s ease-in-out 1.6s infinite; }
-  @keyframes neon { 0%, 100% { text-shadow: 0 0 0 transparent; } 50% { text-shadow: 0 0 22px var(--glow), 0 0 60px rgba(164,107,255,.25); } }
-  .stack { transform: perspective(1300px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .5s var(--ease); }
-  .reel .shine { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%); transform: translateX(-120%); }
-  .stack.fanned .reel .shine { animation: shine 1.4s var(--ease) 1.2s; }
-  .stack .reel:nth-child(1) .shine { animation-delay: 1.4s !important; } .stack .reel:nth-child(3) .shine { animation-delay: 1.6s !important; }
-  @keyframes shine { to { transform: translateX(120%); } }
-  .scroll-hint { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 10px; letter-spacing: .2em; }
-  .scroll-hint i { width: 1px; height: 46px; background: linear-gradient(var(--violet), transparent); transform-origin: top; animation: hint 2s var(--ease) infinite; }
-  @keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
-
-  /* Word-by-word headings */
-  h2.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
-  h2.split .w > span { display: inline-block; transform: translateY(105%) rotate(4deg); transition: transform .9s var(--ease); transition-delay: calc(var(--i) * 70ms); }
-  h2.split.in .w > span { transform: none; }
-
-  /* Typed kickers */
-  .kicker .caret { display: inline-block; width: .55em; height: 1em; vertical-align: -2px; margin-left: 2px; background: currentColor; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-
-  /* Scissor cut divider */
-  .snip { position: relative; height: 44px; margin: 0 auto; max-width: var(--max); }
-  .snip::before, .snip .cut { content: ""; position: absolute; left: 28px; top: 50%; height: 0; border-top: 2px dashed var(--line); right: 28px; }
-  .snip .cut { right: auto; width: 0; border-top-color: var(--violet); transition: width 2.4s cubic-bezier(.5,0,.3,1); }
-  .snip .sc { position: absolute; left: 28px; top: 50%; font-size: 30px; line-height: 1; color: var(--violet); transform: translate(-50%, -54%); transition: left 2.4s cubic-bezier(.5,0,.3,1); text-shadow: 0 0 16px var(--glow); }
-  .snip.in .cut { width: calc(100% - 56px); }
-  .snip.in .sc { left: calc(100% - 28px); animation: chop .22s ease-in-out 11; }
-  @keyframes chop { 50% { transform: translate(-50%, -54%) scaleY(.55); } }
-
-  /* Image wipes */
-  .viewer .photo > img { opacity: 1; clip-path: inset(0 0 0 100%); transform: scale(1.1); transition: clip-path .9s cubic-bezier(.76,0,.24,1), transform 1.4s var(--ease); z-index: 0; }
-  .viewer .photo > img.on { clip-path: inset(0); transform: none; z-index: 2; }
-  .viewer .photo > img.was { clip-path: inset(0); transform: none; z-index: 1; transition: none; }
+  .viewer .photo > img.on { z-index: 1; }
   .thumbs { z-index: 3; }
-  .studio-photos .ph { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s cubic-bezier(.76,0,.24,1); }
-  .studio-photos .ph.b { transition-delay: .25s; }
-  .studio-photos.in .ph { clip-path: inset(0 0 0 0); }
-  .studio-photos .ph img { transform: translateY(var(--py, 0px)) scale(1.18); will-change: transform; }
-  .map { clip-path: inset(0 0 0 0 round 16px); }
-  .map.rv-up { transform: none; transition: opacity .4s; }
-  .map.rv-up iframe { clip-path: inset(0 100% 0 0); transition: clip-path 1.3s cubic-bezier(.76,0,.24,1) .1s; }
-  .map.rv-up.in iframe { clip-path: inset(0); }
-
-  /* Reels strip polish */
-  .strip .reel { transform-style: preserve-3d; }
-  .strip .reel:nth-child(odd) { margin-top: 28px; }
-
-  /* Hours rows */
-  .hours.rv-up li { opacity: 0; transform: translateX(-16px); transition: opacity .5s, transform .6s var(--ease), background .3s; transition-delay: calc(var(--i) * 60ms + .2s); }
-  .hours.rv-up.in li { opacity: 1; transform: none; }
-
-  /* Footer book link: barber-pole text on hover */
-  .book-big { background: repeating-linear-gradient(-45deg, var(--violet) 0 18px, #fff 18px 36px, var(--ink) 36px 54px, #fff 54px 72px); background-size: 101.8px 101.8px; -webkit-background-clip: text; background-clip: text; }
-  .book-big:hover { color: transparent; animation: poleText 1.2s linear infinite; }
-  @keyframes poleText { to { background-position: 101.8px 0; } }
-
-
-  /* Barber scissors cursor (mouse/trackpad only) */
-  @media (pointer: fine) {
-    html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='20'%20y2='24.5'%20stroke='%230b0613'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='20'%20y2='24.5'%20stroke='%23a46bff'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='24.5'%20y2='20'%20stroke='%230b0613'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='24.5'%20y2='20'%20stroke='%23a46bff'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%0A%3Cpath%20d='M1.8%208.2%20L18.2%2013.6%20L14.8%2018.4%20Z'%20fill='%23eeeef3'%20stroke='%230b0613'%20stroke-width='1.1'%20stroke-linejoin='round'/%3E%0A%3Cpath%20d='M8.2%201.8%20L13.6%2018.2%20L18.4%2014.8%20Z'%20fill='%23eeeef3'%20stroke='%230b0613'%20stroke-width='1.1'%20stroke-linejoin='round'/%3E%3Ccircle%20cx='21.2'%20cy='27'%20r='3'%20fill='none'%20stroke='%230b0613'%20stroke-width='3.6'/%3E%3Ccircle%20cx='21.2'%20cy='27'%20r='3'%20fill='none'%20stroke='%23a46bff'%20stroke-width='1.8'/%3E%3Ccircle%20cx='27'%20cy='21.2'%20r='3'%20fill='none'%20stroke='%230b0613'%20stroke-width='3.6'/%3E%3Ccircle%20cx='27'%20cy='21.2'%20r='3'%20fill='none'%20stroke='%23a46bff'%20stroke-width='1.8'/%3E%3Ccircle%20cx='16.5'%20cy='16.5'%20r='1.9'%20fill='%23a46bff'%20stroke='%230b0613'%20stroke-width='1.2'/%3E%3C/svg%3E") 3 3, auto; }
-    a, button, input, label, .reel, .strip, .styles button, .thumbs button, .ticks button, .slider input::-webkit-slider-thumb { cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='18.8'%20y2='24.8'%20stroke='%230b0613'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='18.8'%20y2='24.8'%20stroke='%23a46bff'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='24.8'%20y2='18.8'%20stroke='%230b0613'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='24.8'%20y2='18.8'%20stroke='%23a46bff'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%0A%3Cpath%20d='M2%202%20L19%2014%20L14%2019%20Z'%20fill='%23eeeef3'%20stroke='%230b0613'%20stroke-width='1.1'%20stroke-linejoin='round'/%3E%3Ccircle%20cx='19.6'%20cy='27.4'%20r='3'%20fill='none'%20stroke='%230b0613'%20stroke-width='3.6'/%3E%3Ccircle%20cx='19.6'%20cy='27.4'%20r='3'%20fill='none'%20stroke='%23a46bff'%20stroke-width='1.8'/%3E%3Ccircle%20cx='27.4'%20cy='19.6'%20r='3'%20fill='none'%20stroke='%230b0613'%20stroke-width='3.6'/%3E%3Ccircle%20cx='27.4'%20cy='19.6'%20r='3'%20fill='none'%20stroke='%23a46bff'%20stroke-width='1.8'/%3E%3Ccircle%20cx='16.5'%20cy='16.5'%20r='1.9'%20fill='%23a46bff'%20stroke='%230b0613'%20stroke-width='1.2'/%3E%3C/svg%3E") 3 3, pointer !important; }
-    .strip { cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='20'%20y2='24.5'%20stroke='%230b0613'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='20'%20y2='24.5'%20stroke='%23a46bff'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='24.5'%20y2='20'%20stroke='%230b0613'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='24.5'%20y2='20'%20stroke='%23a46bff'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%0A%3Cpath%20d='M1.8%208.2%20L18.2%2013.6%20L14.8%2018.4%20Z'%20fill='%23eeeef3'%20stroke='%230b0613'%20stroke-width='1.1'%20stroke-linejoin='round'/%3E%0A%3Cpath%20d='M8.2%201.8%20L13.6%2018.2%20L18.4%2014.8%20Z'%20fill='%23eeeef3'%20stroke='%230b0613'%20stroke-width='1.1'%20stroke-linejoin='round'/%3E%3Ccircle%20cx='21.2'%20cy='27'%20r='3'%20fill='none'%20stroke='%230b0613'%20stroke-width='3.6'/%3E%3Ccircle%20cx='21.2'%20cy='27'%20r='3'%20fill='none'%20stroke='%23a46bff'%20stroke-width='1.8'/%3E%3Ccircle%20cx='27'%20cy='21.2'%20r='3'%20fill='none'%20stroke='%230b0613'%20stroke-width='3.6'/%3E%3Ccircle%20cx='27'%20cy='21.2'%20r='3'%20fill='none'%20stroke='%23a46bff'%20stroke-width='1.8'/%3E%3Ccircle%20cx='16.5'%20cy='16.5'%20r='1.9'%20fill='%23a46bff'%20stroke='%230b0613'%20stroke-width='1.2'/%3E%3C/svg%3E") 3 3, grab !important; }
-    .strip.drag, a:active, button:active { cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='18.8'%20y2='24.8'%20stroke='%230b0613'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='18.8'%20y2='24.8'%20stroke='%23a46bff'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='24.8'%20y2='18.8'%20stroke='%230b0613'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cline%20x1='16.5'%20y1='16.5'%20x2='24.8'%20y2='18.8'%20stroke='%23a46bff'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%0A%3Cpath%20d='M2%202%20L19%2014%20L14%2019%20Z'%20fill='%23eeeef3'%20stroke='%230b0613'%20stroke-width='1.1'%20stroke-linejoin='round'/%3E%3Ccircle%20cx='19.6'%20cy='27.4'%20r='3'%20fill='none'%20stroke='%230b0613'%20stroke-width='3.6'/%3E%3Ccircle%20cx='19.6'%20cy='27.4'%20r='3'%20fill='none'%20stroke='%23a46bff'%20stroke-width='1.8'/%3E%3Ccircle%20cx='27.4'%20cy='19.6'%20r='3'%20fill='none'%20stroke='%230b0613'%20stroke-width='3.6'/%3E%3Ccircle%20cx='27.4'%20cy='19.6'%20r='3'%20fill='none'%20stroke='%23a46bff'%20stroke-width='1.8'/%3E%3Ccircle%20cx='16.5'%20cy='16.5'%20r='1.9'%20fill='%23a46bff'%20stroke='%230b0613'%20stroke-width='1.2'/%3E%3C/svg%3E") 3 3, grabbing !important; }
-  }
 
   @media (max-width: 1000px) {
     nav.main a:not(.btn) { display: none; }
     .hero-grid, .picker, .gauge, .prices-grid, .studio-grid, .visit-grid, .sec-head { grid-template-columns: 1fr; }
     .sec-head p { justify-self: start; }
-    .stack { height: 520px; }
     .viewer { position: static; }
     .prices-grid { gap: 50px; }
-    .printer { max-width: 460px; }
     .studio-photos { height: 540px; }
     .progress { display: none; }
   }
@@ -382,28 +241,15 @@
     header.site .wrap { height: 66px; }
     .logo b { font-size: 19px; }
     .hero { padding-top: 110px; min-height: 0; }
-    .stack { height: 430px; margin-top: 10px; }
-    .reel { width: 190px; }
-    .stack.fanned .reel:nth-child(1) { transform: translate(-100%, -47%) rotate(-8deg); }
-    .stack.fanned .reel:nth-child(3) { transform: translate(0%, -45%) rotate(7deg); }
     .viewer { grid-template-columns: 1fr; }
     .viewer .photo { grid-row: auto; }
-    .scalp { height: 230px; }
-    .receipt { padding: 28px 20px 34px; font-size: 13px; }
     .strip .reel { flex-basis: 210px; }
     .strip { padding-inline: 18px; }
     .studio-photos { height: 440px; }
     .lines a { grid-template-columns: 1fr auto; }
     .lines .k { grid-column: 1 / -1; }
-    .facts b { font-size: 22px; }
-    .facts span { font-size: 10.5px; }
-    .facts div { padding-right: 8px; }
-    .scroll-hint { display: none; }
     .hero { padding-bottom: 40px; }
-    .reel { width: 170px; }
-    .stack { height: 390px; }
-    .stack.fanned .reel:nth-child(1) { transform: translate(-90%, -47%) rotate(-7deg); }
-    .stack.fanned .reel:nth-child(3) { transform: translate(-10%, -45%) rotate(6deg); }
+    .hero-photo { justify-self: start; width: 100%; aspect-ratio: 4/4.4; }
     .styles { display: flex; gap: 8px; overflow-x: auto; border: 0; margin: 0 -18px; padding: 2px 18px 6px; scrollbar-width: none; }
     .styles::-webkit-scrollbar { display: none; }
     .styles li { flex: 0 0 auto; }
@@ -418,8 +264,6 @@
     .viewer .spec { gap: 14px; }
     .viewer .spec:last-child { grid-template-columns: 1fr 1fr; align-items: stretch; }
     .upkeep b { font-size: 28px; }
-    .receipt { transform: none; }
-    .printer .slot { margin: 0 -6px; }
     .arrows { display: none; }
     .strip { scroll-padding-inline: 18px; }
     .rv { min-height: 190px; margin: 20px auto; }
@@ -432,25 +276,12 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
     .rv-up, .in-1, .in-2, .in-3 { opacity: 1; transform: none; }
-    .hero h1 .row > span { transform: none; }
-    .receipt { clip-path: none; }
-    .loader { display: none; }
-    body::after { animation: none; }
-    h2.split .w > span { transform: none; }
     .studio-photos .ph, .map.rv-up iframe { clip-path: none; }
     .hours.rv-up li { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
-
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="ld-pole pole"></div>
-  <div class="ld-word">OPTIONS</div>
-  <div class="ld-sub mono">AMEEN · READING</div>
-</div>
-
-<div class="progress" aria-hidden="true"><div class="pole" id="poleFill"></div></div>
 
 <header class="site" id="hdr">
   <div class="wrap">
@@ -460,7 +291,6 @@
     </a>
     <nav class="main">
       <a href="#cuts">Cuts</a>
-      <a href="#guards">Guards</a>
       <a href="#prices">Prices</a>
       <a href="#studio">Studio</a>
       <a href="#visit">Visit</a>
@@ -477,46 +307,28 @@
     <div>
       <div class="status in-1" id="status"><span class="dot"></span><span>6-8 Wokingham Rd, Reading</span></div>
       <h1 class="wide">
-        <span class="row"><span>Premium</span></span>
-        <span class="row"><span>barber studio</span></span>
-        <span class="row"><span>in Reading.</span></span>
+        <span class="row"><span>Proper</span></span>
+        <span class="row"><span>haircuts in</span></span>
+        <span class="row"><span>Reading.</span></span>
       </h1>
-      <p class="lead in-2">Burst fades, tapers, mullets and curly hair. Cut by Ameen at Options Studios, his own place on Wokingham Road.</p>
+      <p class="lead in-2">Burst fades, tapers, mullets and curly hair, cut by Ameen at Options Studios on Wokingham Road.</p>
       <div class="ctas in-3">
         <a class="btn btn-violet" href="https://options.setmore.com/" target="_blank" rel="noopener">Book a haircut <span class="arrow">→</span></a>
         <a class="btn btn-ghost" href="tel:+447402474007">07402 474007</a>
       </div>
       <div class="rating in-3"><span class="stars">★★★★★</span><span><b>5.0</b> from 245 reviews</span></div>
     </div>
-    <div class="stack" id="stack" aria-label="Recent cuts from Ameen's Instagram">
-      <a class="reel" href="https://www.instagram.com/p/DT8dEGQiCeQ/" target="_blank" rel="noopener">
-        <img src="images/cut-12.jpg" alt="12 guard tapered mullet">
-        <div class="top"><span class="avatar">A</span>ameenkharkowa</div>
-        <div class="cap">12 guard tapered mullet<span class="mono">#Reading #barber</span></div>
-      </a>
-      <a class="reel" href="https://www.instagram.com/p/DgVRUnnxR46/" target="_blank" rel="noopener">
-        <img src="images/cut-1.jpg" alt="Curly textured cut with a taper">
-        <div class="top"><span class="avatar">A</span>ameenkharkowa</div>
-        <div class="cap">Got him date ready<span class="mono">#Readingbarber</span></div>
-      </a>
-      <a class="reel" href="https://www.instagram.com/p/DYVKPF0RP1-/" target="_blank" rel="noopener">
-        <img src="images/cut-7.jpg" alt="Burst fade mullet">
-        <div class="top"><span class="avatar">A</span>ameenkharkowa</div>
-        <div class="cap">The U<span class="mono">#burstfade #Readingbarber</span></div>
-      </a>
-    </div>
+    <a class="hero-photo in-2" href="https://www.instagram.com/p/DgVRUnnxR46/" target="_blank" rel="noopener">
+      <img src="images/cut-1.jpg" alt="Curly textured cut with a taper by Ameen">
+    </a>
   </div>
-  <div class="scroll-hint in-3" aria-hidden="true">SCROLL<i></i></div>
 </section>
-
-<div class="band pole" aria-hidden="true"></div>
 
 <!-- CUT PICKER -->
 <section id="cuts">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="kicker rv-up">// find your cut</div>
         <h2 class="wide rv-up">What are you<br>going for?</h2>
       </div>
       <p class="rv-up">Pick a style to see Ameen's work, what to ask for, and how often you'll need to come back. Not sure? Bring a photo and he'll tell you straight what suits your hair.</p>
@@ -538,76 +350,30 @@
   </div>
 </section>
 
-<!-- GUARD GUIDE -->
-<section id="guards" class="guards">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="kicker rv-up">// know your numbers</div>
-        <h2 class="wide rv-up">Grade 2 or 3?</h2>
-      </div>
-      <p class="rv-up">Never sure what number to ask for? Slide through the clipper guards and see how much length each one leaves.</p>
-    </div>
-    <div class="gauge">
-      <div class="readout rv-up">
-        <div class="num"><span id="gNum">2</span><sup>GUARD</sup></div>
-        <div class="mm" id="gMm">6 mm · 1/4"</div>
-        <div class="desc" id="gDesc"></div>
-        <div class="slider">
-          <input type="range" id="gRange" min="0" max="9" step="1" value="3" aria-label="Clipper guard number">
-          <div class="ticks" id="gTicks"></div>
-        </div>
-      </div>
-      <div class="rv-up" style="--d:.15s">
-        <div class="scalp" aria-hidden="true">
-          <div class="ruler" id="ruler"></div>
-          <div class="strands" id="strands"></div>
-          <div class="skin"></div>
-        </div>
-        <div class="gauge-note">Guard lengths are approximate and vary a little between clipper brands.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- PRICES -->
 <section id="prices">
   <div class="wrap prices-grid">
     <div class="prices-copy">
-      <div class="kicker rv-up">// prices</div>
-      <h2 class="wide rv-up">No surprises<br>at the till.</h2>
+      <h2 class="wide rv-up">Prices</h2>
       <p class="rv-up">Book online, pay in the shop. Cash is preferred where possible.</p>
       <p class="rv-up">Can't make normal hours? Out of hours slots are there for early starts and late finishes.</p>
       <a class="btn btn-violet rv-up" href="https://options.setmore.com/" target="_blank" rel="noopener">See available times <span class="arrow">→</span></a>
     </div>
-    <div class="printer" id="printer">
-      <div class="slot"></div>
-      <div class="receipt">
-        <div class="c"><div class="shop">OPTIONS</div><div class="small">6-8 WOKINGHAM ROAD<br>READING RG6 1JG<br>07402 474007</div></div>
-        <hr>
-        <div class="row"><strong>HAIRCUT</strong><strong>£35.00</strong><span class="d">45 min</span></div>
-        <div class="row"><strong>HAIRCUT + BEARD</strong><strong>£40.00</strong><span class="d">1 hr</span></div>
-        <div class="row"><strong>FULL WORKS</strong><strong>£20.00</strong><span class="d">20 min</span></div>
-        <div class="row"><strong>OUT OF HOURS CUT</strong><strong>£45.00</strong><span class="d">45 min</span></div>
-        <div class="row"><strong>OUT OF HOURS CUT + BEARD</strong><strong>£50.00</strong><span class="d">1 hr</span></div>
-        <hr>
-        <div class="small">* CASH PREFERRED WHERE POSSIBLE<br>* 15 MIN GRACE FOR LATE ARRIVALS<br>* PARKING ROUND THE BACK</div>
-        <hr>
-        <div class="c small">BARBER: AMEEN<br>5.0 ★ · 245 REVIEWS</div>
-        <div class="barcode"></div>
-        <div class="c small">THANKS, SEE YOU IN 3 WEEKS</div>
-      </div>
+    <div class="price-list rv-up" style="--d:.1s">
+      <div class="row"><strong>Haircut</strong><span class="p">£35</span><span class="d">45 min</span></div>
+      <div class="row"><strong>Haircut + beard</strong><span class="p">£40</span><span class="d">1 hr</span></div>
+      <div class="row"><strong>Full works</strong><span class="p">£20</span><span class="d">20 min</span></div>
+      <div class="row"><strong>Out of hours cut</strong><span class="p">£45</span><span class="d">45 min</span></div>
+      <div class="row"><strong>Out of hours cut + beard</strong><span class="p">£50</span><span class="d">1 hr</span></div>
+      <div class="note">Cash preferred · 15 min grace for late arrivals · Parking round the back</div>
     </div>
   </div>
 </section>
-
-<div class="snip" aria-hidden="true"><span class="cut"></span><span class="sc">✂</span></div>
 
 <!-- REELS -->
 <section id="work" style="padding-bottom:90px">
   <div class="wrap reels-head">
     <div>
-      <div class="kicker rv-up">// straight off the feed</div>
       <h2 class="wide rv-up">Recent work</h2>
     </div>
     <div class="arrows rv-up">
@@ -624,33 +390,23 @@
     <div class="studio-photos rv-up">
       <div class="ph a"><img src="images/studio.jpg" alt="The chair at Options Studios under purple LED light" loading="lazy"></div>
       <div class="ph b"><img src="images/shopfront.jpg" alt="Options Studios shopfront on Wokingham Road" loading="lazy"></div>
-      <div class="sign" aria-hidden="true">OPTIONS</div>
     </div>
     <div>
-      <div class="kicker rv-up">// the studio</div>
-      <h2 class="wide rv-up">Built from<br>scratch.</h2>
+      <h2 class="wide rv-up">The studio</h2>
       <p class="rv-up">Options is Ameen's own studio on Wokingham Road. He filmed the whole build for his Instagram, episode by episode, from bare walls to the finished space.</p>
       <p class="rv-up">Expect a proper chat about what you want, honest advice on what suits your hair, and no rushing.</p>
       <a class="btn btn-ghost rv-up" href="https://www.instagram.com/ameenkharkowa/" target="_blank" rel="noopener">Watch the build on Instagram <span class="arrow">→</span></a>
-      <div class="facts rv-up">
-        <div><b>245</b><span>5-star reviews</span></div>
-        <div><b>5</b><span>days a week</span></div>
-        <div><b>19:30</b><span>late Thu & Fri</span></div>
-      </div>
     </div>
   </div>
 </section>
 
-<div class="snip" aria-hidden="true" style="background:#0a0a0b"><span class="cut"></span><span class="sc">✂</span></div>
-
 <!-- REVIEWS -->
 <section class="reviews">
   <div class="wrap">
-    <div class="kicker rv-up">// what clients say</div>
     <div class="big-stars rv-up" style="margin-top:18px">★★★★★</div>
     <div class="rv" id="rv"><div><q id="rvText"></q><div class="who" id="rvWho"></div></div></div>
     <div class="pips" id="pips"></div>
-    <div class="rv-meta">5.0 average · 245 reviews · every single one five stars</div>
+    <div class="rv-meta">5.0 from 245 reviews</div>
   </div>
 </section>
 
@@ -658,7 +414,6 @@
 <section id="visit" class="visit">
   <div class="wrap visit-grid">
     <div>
-      <div class="kicker rv-up">// come through</div>
       <h2 class="wide rv-up">Find the shop</h2>
       <div class="lines rv-up">
         <a href="https://www.google.com/maps/dir/?api=1&destination=6-8+Wokingham+Road,+Reading+RG6+1JG" target="_blank" rel="noopener"><span class="k">Address</span><span class="v">6-8 Wokingham Road, Reading RG6 1JG</span><span class="x">↗</span></a>
@@ -692,7 +447,6 @@
 
 <footer>
   <div class="wrap">
-    <div class="kicker">// ready?</div>
     <a class="book-big" href="https://options.setmore.com/" target="_blank" rel="noopener">Book in <span>→</span></a>
     <div class="foot">
       <span>© <span id="yr"></span> Ameen · Options Studios, Reading</span>
@@ -706,10 +460,6 @@
   <a class="btn btn-violet" href="https://options.setmore.com/" target="_blank" rel="noopener">Book a cut →</a>
 </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="playIco" viewBox="0 0 24 24"><path fill="#fff" d="M4 2.5h16a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 20V4A1.5 1.5 0 0 1 4 2.5Zm0 1.5v16h16V4Zm6 4 6 4-6 4Z"/></symbol>
-</svg>
-
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -720,33 +470,15 @@
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: .15, rootMargin: "0px 0px -40px 0px" });
-  document.querySelectorAll(".rv-up, #printer").forEach(el => io.observe(el));
+  document.querySelectorAll(".rv-up").forEach(el => io.observe(el));
 
-  /* ---------- Intro, then hero reel fan-out ---------- */
-  const fan = () => setTimeout(() => $("#stack").classList.add("fanned"), reduce ? 0 : 500);
-  document.querySelectorAll("#stack .reel").forEach(r => r.insertAdjacentHTML("beforeend", '<span class="shine"></span>'));
-  const loader = $("#loader");
-  let seen = false;
-  try { seen = sessionStorage.getItem("introSeen") === "1"; sessionStorage.setItem("introSeen", "1"); } catch (e) {}
-  if (reduce || seen) { loader.remove(); fan(); }
-  else {
-    document.body.classList.add("pre");
-    setTimeout(() => {
-      loader.classList.add("done");
-      document.body.classList.remove("pre");
-      fan();
-      setTimeout(() => loader.remove(), 1100);
-    }, 1500);
-  }
-
-  /* ---------- Header + barber pole progress + mobile bar ---------- */
-  const hdr = $("#hdr"), pole = $("#poleFill"), mbar = $("#mbar");
+  /* ---------- Header + mobile bar ---------- */
+  const hdr = $("#hdr"), mbar = $("#mbar");
   let lastY = 0;
   addEventListener("scroll", () => {
-    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    const y = scrollY;
     hdr.classList.toggle("solid", y > 30);
     hdr.classList.toggle("hide", y > 500 && y > lastY);
-    pole.style.height = (y / max * 100) + "%";
     mbar.classList.toggle("show", y > 600);
     lastY = y;
   }, { passive: true });
@@ -815,39 +547,6 @@
   }
   pick(0);
 
-  /* ---------- Guard guide ---------- */
-  const GUARDS = [
-    { g: "½", mm: 1.5, inch: "1/16", d: "Barely there. Used at the very bottom of a fade." },
-    { g: "1", mm: 3, inch: "1/8", d: "Very short. You'll see the scalp through it." },
-    { g: "1½", mm: 4.5, inch: "3/16", d: "The in-between step barbers use to blend a fade." },
-    { g: "2", mm: 6, inch: "1/4", d: "Classic short back and sides." },
-    { g: "3", mm: 10, inch: "3/8", d: "Short, but still covers the scalp. A safe first choice." },
-    { g: "4", mm: 13, inch: "1/2", d: "Soft and short. Easy to live with between cuts." },
-    { g: "5", mm: 16, inch: "5/8", d: "Short all over but with some fullness." },
-    { g: "6", mm: 19, inch: "3/4", d: "A buzz with body. His “6 buzz cut, mid taper, textured top” sits here." },
-    { g: "7", mm: 22, inch: "7/8", d: "Longer buzz. Texture starts to show." },
-    { g: "8", mm: 25, inch: "1", d: "Longest standard guard. Think his “8 guard buzzcut x taper”." }
-  ];
-  const range = $("#gRange"), strands = $("#strands"), ruler = $("#ruler"), ticks = $("#gTicks");
-  const N = innerWidth < 640 ? 34 : 54, MAXMM = 26;
-  const seeds = Array.from({ length: N }, () => 0.86 + Math.random() * 0.22);
-  strands.innerHTML = seeds.map(() => "<i></i>").join("");
-  [0, 5, 10, 15, 20, 25].forEach(mm => { const s = document.createElement("span"); s.style.bottom = (mm / MAXMM * 100) + "%"; s.textContent = mm + "mm"; ruler.appendChild(s); });
-  ticks.innerHTML = GUARDS.map((g, i) => `<button type="button" data-i="${i}">#${g.g}</button>`).join("");
-  ticks.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { range.value = b.dataset.i; setGuard(); }));
-  function setGuard() {
-    const i = +range.value, g = GUARDS[i];
-    $("#gNum").textContent = g.g;
-    $("#gMm").textContent = `${g.mm} mm · ${g.inch}"`;
-    $("#gDesc").textContent = g.d;
-    range.style.setProperty("--p", (i / 9 * 100) + "%");
-    const h = strands.clientHeight - 16;
-    strands.querySelectorAll("i").forEach((el, k) => { el.style.height = Math.max(3, g.mm / MAXMM * h * seeds[k]) + "px"; });
-    ticks.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
-  }
-  range.addEventListener("input", setGuard);
-  setGuard(); addEventListener("resize", setGuard);
-
   /* ---------- Reels strip ---------- */
   const REELS = [
     ["cut-1", "DgVRUnnxR46", "Got him date ready"],
@@ -869,9 +568,7 @@
   strip.innerHTML = REELS.map(([img, id, cap]) => `
     <a class="reel" href="${IG(id)}" target="_blank" rel="noopener" draggable="false">
       <img src="images/${img}.jpg" alt="${cap.replace(/"/g, "")}" loading="lazy">
-      <div class="top"><span class="avatar">A</span>ameenkharkowa</div>
-      <svg class="play"><use href="#playIco"/></svg>
-      <div class="cap">${cap}<span class="mono">Watch on Instagram ↗</span></div>
+      <div class="cap">${cap}</div>
     </a>`).join("");
   const step = () => strip.querySelector(".reel").offsetWidth + 16;
   $("#prev").onclick = () => strip.scrollBy({ left: -step() * 2, behavior: "smooth" });
@@ -925,79 +622,6 @@
   }
   $("#yr").textContent = new Date().getFullYear();
 
-  /* ---------- Word-by-word headings ---------- */
-  document.querySelectorAll("h2.wide").forEach(h => {
-    let i = 0;
-    const out = [];
-    h.childNodes.forEach(node => {
-      if (node.nodeType === 3) {
-        node.textContent.split(/(\s+)/).forEach(part => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) out.push(document.createTextNode(" "));
-          else { const w = document.createElement("span"); w.className = "w"; w.innerHTML = `<span style="--i:${i++}"></span>`; w.firstChild.textContent = part; out.push(w); }
-        });
-      } else out.push(node.cloneNode(true));
-    });
-    h.replaceChildren(...out);
-    h.classList.remove("rv-up");
-    h.classList.add("split");
-    io.observe(h);
-  });
-
-  /* ---------- Typed kickers ---------- */
-  const typer = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    typer.unobserve(e.target);
-    const el = e.target, full = el.dataset.text;
-    let n = 0;
-    const tick = () => {
-      el.innerHTML = "";
-      el.append(full.slice(0, n));
-      const c = document.createElement("span"); c.className = "caret"; el.append(c);
-      if (n++ < full.length) setTimeout(tick, 38);
-      else setTimeout(() => c.remove(), 2200);
-    };
-    tick();
-  }), { threshold: 1 });
-  if (!reduce) document.querySelectorAll(".kicker").forEach(k => { k.dataset.text = k.textContent; k.textContent = " "; typer.observe(k); });
-
-  /* ---------- Scissor dividers, hours rows ---------- */
-  document.querySelectorAll(".snip").forEach(s => io.observe(s));
-  document.querySelectorAll("#hours li").forEach((li, i) => li.style.setProperty("--i", i));
-
-  /* ---------- Desktop-only: tilt, magnet, parallax ---------- */
-  const fine = matchMedia("(pointer: fine)").matches;
-  if (fine && !reduce) {
-    // 3D tilt on the hero reels
-    const hero = $(".hero"), stack = $("#stack");
-    hero.addEventListener("pointermove", e => {
-      const r = hero.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      stack.style.setProperty("--ry", (x * 14) + "deg");
-      stack.style.setProperty("--rx", (-y * 10) + "deg");
-    });
-    hero.addEventListener("pointerleave", () => { stack.style.setProperty("--ry", "0deg"); stack.style.setProperty("--rx", "0deg"); });
-
-    // Magnetic buttons
-    document.querySelectorAll(".btn").forEach(b => {
-      b.addEventListener("pointermove", e => {
-        const r = b.getBoundingClientRect();
-        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
-      });
-      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
-    });
-  }
-  if (!reduce) {
-    const phs = document.querySelectorAll(".studio-photos .ph");
-    addEventListener("scroll", () => {
-      phs.forEach((ph, i) => {
-        const r = ph.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;
-        const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-        ph.style.setProperty("--py", (p * (i ? -60 : 50)) + "px");
-      });
-    }, { passive: true });
-  }
 })();
 </script>
 </body>
